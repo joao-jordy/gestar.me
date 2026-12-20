@@ -41,7 +41,7 @@ require_toolchain() {
     echo "Node.js 24 LTS or the version required by JHipster $JHIPSTER_VERSION is required." >&2
     exit 1
   }
-  local_node_major="$(node -p 'process.versions.node.split(\".\")[0]' 2>/dev/null || echo 0)"
+  local_node_major="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
   if [[ "$local_node_major" != "24" ]]; then
     echo "JHipster $JHIPSTER_VERSION requires Node.js 24 LTS; found Node $local_node_major." >&2
     exit 1
