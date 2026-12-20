@@ -21,7 +21,6 @@
     "serviceDiscoveryType": false,
     "buildTool": "maven",
     "enableSwaggerCodegen": false,
-    "jwtSecretKey": "Y2E3YmUxZTdlZjc0NmNiNzJiOWIxYmU2ZDgwNzdjYmJkMWY2MGExNjY1MDgxMTYyNWU0YmIxNzg3MmMxNDQ5OGY0NWJkZTM3MDU2YTA0MDNjM2M2ZGM2NTA5NDRkODFjOTE3MmMwYjZiOTY4ZjMxYzI5YmQyMzBmYTIxNjY5NjA=",
     "embeddableLaunchScript": false,
     "useSass": true,
     "clientPackageManager": "npm",
