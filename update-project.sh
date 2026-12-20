@@ -41,6 +41,11 @@ require_toolchain() {
     echo "Node.js 24 LTS or the version required by JHipster $JHIPSTER_VERSION is required." >&2
     exit 1
   }
+  local_node_major="$(node -p 'process.versions.node.split(\".\")[0]' 2>/dev/null || echo 0)"
+  if [[ "$local_node_major" != "24" ]]; then
+    echo "JHipster $JHIPSTER_VERSION requires Node.js 24 LTS; found Node $local_node_major." >&2
+    exit 1
+  fi
   command -v java >/dev/null || {
     echo "A supported JDK is required." >&2
     exit 1
@@ -58,12 +63,18 @@ generate() {
 
   rm -rf -- "$OUTPUT_DIR"
   mkdir -p "$OUTPUT_DIR"
+  cp application.jdl "$OUTPUT_DIR/application.jdl"
   cp jhipster-jdl.jh "$OUTPUT_DIR/jhipster-jdl.jh"
 
   printf 'Generating JHipster %s in %s\n' "$JHIPSTER_VERSION" "$OUTPUT_DIR"
   (
     cd "$OUTPUT_DIR"
+    npx --yes "generator-jhipster@$JHIPSTER_VERSION" jdl application.jdl \
+      --defaults \
+      --skip-checks \
+      --skip-git
     npx --yes "generator-jhipster@$JHIPSTER_VERSION" jdl jhipster-jdl.jh \
+      --ignore-application \
       --defaults \
       --skip-checks \
       --skip-git

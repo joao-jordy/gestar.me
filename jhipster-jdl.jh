@@ -1,24 +1,3 @@
-application {
-    config {
-        applicationType monolith
-        baseName gestarme
-        packageName io.entrerios.gestarme
-        authenticationType jwt
-        cacheProvider no
-        enableHibernateCache false
-        databaseType sql
-        devDatabaseType h2Memory
-        prodDatabaseType postgresql
-        buildTool maven
-        clientFramework angular
-        websocket false
-        searchEngine no
-        messageBroker no
-        serviceDiscoveryType no
-    }
-    entities *
-}
-
 entity Gestante {
 
     // Gestante
