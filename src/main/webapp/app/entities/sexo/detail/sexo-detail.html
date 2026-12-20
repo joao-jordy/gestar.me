@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (sexo(); as sexoRef) {
+      <div>
+        <h2 data-cy="sexoDetailsHeading"><span jhiTranslate="gestarmeApp.sexo.detail.title">Sexo</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ sexoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.sexo.nome">Nome</span></dt>
+          <dd>
+            <span>{{ sexoRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.sexo.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ sexoRef.descricao }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/sexo', sexoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

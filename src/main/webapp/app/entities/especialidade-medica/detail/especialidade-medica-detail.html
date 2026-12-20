@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (especialidadeMedica(); as especialidadeMedicaRef) {
+      <div>
+        <h2 data-cy="especialidadeMedicaDetailsHeading">
+          <span jhiTranslate="gestarmeApp.especialidadeMedica.detail.title">Especialidade Medica</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ especialidadeMedicaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.especialidadeMedica.nome">Nome</span></dt>
+          <dd>
+            <span>{{ especialidadeMedicaRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.especialidadeMedica.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ especialidadeMedicaRef.descricao }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/especialidade-medica', especialidadeMedicaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

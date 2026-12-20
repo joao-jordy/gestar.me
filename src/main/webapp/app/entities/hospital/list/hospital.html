@@ -1,0 +1,146 @@
+<div>
+  <h2 id="page-heading" data-cy="HospitalHeading">
+    <span jhiTranslate="gestarmeApp.hospital.home.title">Hospitals</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gestarmeApp.hospital.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-hospital"
+        [routerLink]="['/hospital/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gestarmeApp.hospital.home.createLabel">Criar novo Hospital</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (hospitals().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gestarmeApp.hospital.home.notFound">Nenhum Hospital encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">Código</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.nome">Nome</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descricao">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.descricao">Descricao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="logradouro">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.logradouro">Logradouro</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numero">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.numero">Numero</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="complemento">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.complemento">Complemento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="bairro">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.bairro">Bairro</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cep">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.cep">Cep</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cidade">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.cidade">Cidade</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="unidadeFederativa.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.hospital.unidadeFederativa">Unidade Federativa</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (hospital of hospitals(); track trackId(hospital)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/hospital', hospital.id, 'view']">{{ hospital.id }}</a>
+              </td>
+              <td>{{ hospital.nome }}</td>
+              <td>{{ hospital.descricao }}</td>
+              <td>{{ hospital.logradouro }}</td>
+              <td>{{ hospital.numero }}</td>
+              <td>{{ hospital.complemento }}</td>
+              <td>{{ hospital.bairro }}</td>
+              <td>{{ hospital.cep }}</td>
+              <td>{{ hospital.cidade }}</td>
+              <td>
+                @if (hospital.unidadeFederativa) {
+                  <div>
+                    <a [routerLink]="['/unidade-federativa', hospital.unidadeFederativa.id, 'view']">{{
+                      hospital.unidadeFederativa.nome
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/hospital', hospital.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a [routerLink]="['/hospital', hospital.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(hospital)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

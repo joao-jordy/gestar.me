@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "aspectoDoRecemNascido": {
+      "home": {
+        "title": "Aspecto Do Recem Nascidos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Aspecto Do Recem Nascido",
+        "createOrEditLabel": "Crear o editar Aspecto Do Recem Nascido",
+        "notFound": "Ningún Aspecto Do Recem Nascidos encontrado"
+      },
+      "created": "Un nuevo Aspecto Do Recem Nascido ha sido creado con el identificador {{ param }}",
+      "updated": "Un Aspecto Do Recem Nascido ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Aspecto Do Recem Nascido ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Aspecto Do Recem Nascido {{ id }}?"
+      },
+      "detail": {
+        "title": "Aspecto Do Recem Nascido"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "bebe": "Bebe"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gestarmeApp": {
+    "registroDeParto": {
+      "home": {
+        "title": "Registro De Partos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Registro De Parto",
+        "createOrEditLabel": "Create or edit a Registro De Parto",
+        "notFound": "No Registro De Partos found"
+      },
+      "created": "A new Registro De Parto is created with identifier {{ param }}",
+      "updated": "A Registro De Parto is updated with identifier {{ param }}",
+      "deleted": "A Registro De Parto is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Registro De Parto {{ id }}?"
+      },
+      "detail": {
+        "title": "Registro De Parto"
+      },
+      "id": "ID",
+      "dataDoParto": "Data Do Parto",
+      "duracaoEmHoras": "Duracao Em Horas",
+      "observacao": "Observacao",
+      "viaDePartoDesejada": "Via De Parto Desejada",
+      "viaDePartoRealizada": "Via De Parto Realizada",
+      "bebe": "Bebe",
+      "doula": "Doula",
+      "obstetra": "Obstetra",
+      "pediatra": "Pediatra",
+      "hospital": "Hospital",
+      "posicaoDeParto": "Posicao De Parto",
+      "localDeNascimento": "Local De Nascimento",
+      "intercorrenciaDoParto": "Intercorrencia Do Parto",
+      "indicacaoDeCesarea": "Indicacao De Cesarea"
+    }
+  }
+}

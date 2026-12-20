@@ -1,0 +1,198 @@
+<div>
+  <h2 id="page-heading" data-cy="BebeHeading">
+    <span jhiTranslate="gestarmeApp.bebe.home.title">Bebes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gestarmeApp.bebe.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-bebe"
+        [routerLink]="['/bebe/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gestarmeApp.bebe.home.createLabel">Criar novo Bebe</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (bebes().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gestarmeApp.bebe.home.notFound">Nenhum Bebe encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">Código</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.nome">Nome</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idadeGestacionalEmSemanas">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.idadeGestacionalEmSemanas">Idade Gestacional Em Semanas</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoEmGramas">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.pesoEmGramas">Peso Em Gramas</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="alturaEmCentimetros">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.alturaEmCentimetros">Altura Em Centimetros</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="intervaloClampeamentoEmMinutos">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.intervaloClampeamentoEmMinutos">Intervalo Clampeamento Em Minutos</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="apgar">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.apgar">Apgar</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="capurroEmSemanas">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.capurroEmSemanas">Capurro Em Semanas</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observacao">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.observacao">Observacao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="gestante.nomeCompleto">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.gestante">Gestante</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="gestacao.id">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.gestacao">Gestacao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoSanguineo.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.tipoSanguineo">Tipo Sanguineo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sexo.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.sexo">Sexo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.bebe.aspectoDoRecemNascido">Aspecto Do Recem Nascido</span>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (bebe of bebes(); track trackId(bebe)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/bebe', bebe.id, 'view']">{{ bebe.id }}</a>
+              </td>
+              <td>{{ bebe.nome }}</td>
+              <td>{{ bebe.idadeGestacionalEmSemanas }}</td>
+              <td>{{ bebe.pesoEmGramas }}</td>
+              <td>{{ bebe.alturaEmCentimetros }}</td>
+              <td>{{ bebe.intervaloClampeamentoEmMinutos }}</td>
+              <td>{{ bebe.apgar }}</td>
+              <td>{{ bebe.capurroEmSemanas }}</td>
+              <td>{{ bebe.observacao }}</td>
+              <td>
+                @if (bebe.gestante) {
+                  <div>
+                    <a [routerLink]="['/gestante', bebe.gestante.id, 'view']">{{ bebe.gestante.nomeCompleto }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (bebe.gestacao) {
+                  <div>
+                    <a [routerLink]="['/gestacao', bebe.gestacao.id, 'view']">{{ bebe.gestacao.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (bebe.tipoSanguineo) {
+                  <div>
+                    <a [routerLink]="['/tipo-sanguineo', bebe.tipoSanguineo.id, 'view']">{{ bebe.tipoSanguineo.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (bebe.sexo) {
+                  <div>
+                    <a [routerLink]="['/sexo', bebe.sexo.id, 'view']">{{ bebe.sexo.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @for (aspectoDoRecemNascido of bebe.aspectoDoRecemNascidos; track $index; let last = $last) {
+                  <span>
+                    <a class="form-control-static" [routerLink]="['/aspecto-do-recem-nascido', aspectoDoRecemNascido.id, 'view']">{{
+                      aspectoDoRecemNascido.id
+                    }}</a
+                    >{{ last ? '' : ', ' }}
+                  </span>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/bebe', bebe.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a [routerLink]="['/bebe', bebe.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(bebe)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

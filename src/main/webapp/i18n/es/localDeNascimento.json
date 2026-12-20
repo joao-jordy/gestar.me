@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "localDeNascimento": {
+      "home": {
+        "title": "Local De Nascimentos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Local De Nascimento",
+        "createOrEditLabel": "Crear o editar Local De Nascimento",
+        "notFound": "Ningún Local De Nascimentos encontrado"
+      },
+      "created": "Un nuevo Local De Nascimento ha sido creado con el identificador {{ param }}",
+      "updated": "Un Local De Nascimento ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Local De Nascimento ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Local De Nascimento {{ id }}?"
+      },
+      "detail": {
+        "title": "Local De Nascimento"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

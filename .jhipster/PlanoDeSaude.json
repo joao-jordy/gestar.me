@@ -1,0 +1,23 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235552"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "codigo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "PlanoDeSaude",
+  "relationships": [],
+  "searchEngine": "no"
+}

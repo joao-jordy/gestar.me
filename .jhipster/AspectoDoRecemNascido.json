@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235556"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "AspectoDoRecemNascido",
+  "relationships": [
+    {
+      "otherEntityField": "id",
+      "otherEntityName": "bebe",
+      "otherEntityRelationshipName": "aspectoDoRecemNascido",
+      "relationshipName": "bebe",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

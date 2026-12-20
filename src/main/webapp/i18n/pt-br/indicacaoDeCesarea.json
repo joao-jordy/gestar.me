@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "indicacaoDeCesarea": {
+      "home": {
+        "title": "Indicacao De Cesareas",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Indicacao De Cesarea",
+        "createOrEditLabel": "Criar ou editar Indicacao De Cesarea",
+        "notFound": "Nenhum Indicacao De Cesarea encontrado"
+      },
+      "created": "Um novo Indicacao De Cesarea foi criado com o identificador {{ param }}",
+      "updated": "Um Indicacao De Cesarea foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Indicacao De Cesarea foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Indicacao De Cesarea {{ id }}?"
+      },
+      "detail": {
+        "title": "Indicacao De Cesarea"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "registroDeParto": "Registro De Parto"
+    }
+  }
+}

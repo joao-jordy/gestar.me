@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "sexo": {
+      "home": {
+        "title": "Sexos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Sexo",
+        "createOrEditLabel": "Create or edit a Sexo",
+        "notFound": "No Sexos found"
+      },
+      "created": "A new Sexo is created with identifier {{ param }}",
+      "updated": "A Sexo is updated with identifier {{ param }}",
+      "deleted": "A Sexo is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Sexo {{ id }}?"
+      },
+      "detail": {
+        "title": "Sexo"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

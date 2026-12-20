@@ -1,0 +1,19 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235600"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "NivelDeEscolaridade",
+  "relationships": [],
+  "searchEngine": "no"
+}

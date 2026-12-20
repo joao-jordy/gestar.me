@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity RegistroDeParto.
+    -->
+    <changeSet id="20261220235546-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="via_de_parto_desejada_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__via_de_parto_desejada_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="via_de_parto"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="via_de_parto_realizada_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__via_de_parto_realizada_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="via_de_parto"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="bebe_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__bebe_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="bebe"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="doula_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__doula_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="doula"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="obstetra_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__obstetra_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="medico"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="pediatra_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__pediatra_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="medico"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="hospital_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__hospital_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="hospital"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="posicao_de_parto_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__posicao_de_parto_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="posicao_de_parto"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="local_de_nascimento_id"
+                                 baseTableName="registro_de_parto"
+                                 constraintName="fk_registro_de_parto__local_de_nascimento_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="local_de_nascimento"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="registro_de_parto_id"
+                                 baseTableName="rel_registro_de_parto__intercorrencia_do_parto"
+                                 constraintName="fk_rel_registro_de_parto__inter__registro_de_parto_2b_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="registro_de_parto"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="intercorrencia_do_parto_id"
+                                 baseTableName="rel_registro_de_parto__intercorrencia_do_parto"
+                                 constraintName="fk_rel_registro_de_parto__inter__intercorrencia_do_parto_d2_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="intercorrencia_do_parto"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="registro_de_parto_id"
+                                 baseTableName="rel_registro_de_parto__indicacao_de_cesarea"
+                                 constraintName="fk_rel_registro_de_parto__indic__registro_de_parto_8d_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="registro_de_parto"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="indicacao_de_cesarea_id"
+                                 baseTableName="rel_registro_de_parto__indicacao_de_cesarea"
+                                 constraintName="fk_rel_registro_de_parto__indic__indicacao_de_cesarea_43_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="indicacao_de_cesarea"
+                                 />
+    </changeSet>
+</databaseChangeLog>

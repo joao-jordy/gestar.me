@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity AntecedenteDeSaude.
+    -->
+    <changeSet id="20261220235549-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="grau_de_parentesco_id"
+                                 baseTableName="antecedente_de_saude"
+                                 constraintName="fk_antecedente_de_saude__grau_de_parentesco_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="grau_de_parentesco"
+                                 />
+    </changeSet>
+</databaseChangeLog>

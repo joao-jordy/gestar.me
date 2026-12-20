@@ -1,0 +1,28 @@
+@if (nivelDeEscolaridade) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(nivelDeEscolaridade.id)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="nivelDeEscolaridadeDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirme a exclusão</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-nivelDeEscolaridade-heading"
+        jhiTranslate="gestarmeApp.nivelDeEscolaridade.delete.question"
+        [translateValues]="{ id: nivelDeEscolaridade.id }"
+      >
+        Tem certeza de que deseja excluir Nivel De Escolaridade {{ nivelDeEscolaridade.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-nivelDeEscolaridade" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Excluir</span>
+      </button>
+    </div>
+  </form>
+}

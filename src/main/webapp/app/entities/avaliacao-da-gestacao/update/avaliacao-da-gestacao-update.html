@@ -1,0 +1,93 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-avaliacao-da-gestacao-heading"
+        data-cy="AvaliacaoDaGestacaoCreateUpdateHeading"
+        jhiTranslate="gestarmeApp.avaliacaoDaGestacao.home.createOrEditLabel"
+      >
+        Criar ou editar Avaliacao Da Gestacao
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">Código</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataDaAvaliacao" jhiTranslate="gestarmeApp.avaliacaoDaGestacao.dataDaAvaliacao"
+            >Data Da Avaliacao</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_dataDaAvaliacao"
+              data-cy="dataDaAvaliacao"
+              type="datetime-local"
+              class="form-control"
+              name="dataDaAvaliacao"
+              formControlName="dataDaAvaliacao"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_gestacao" jhiTranslate="gestarmeApp.avaliacaoDaGestacao.gestacao">Gestacao</label>
+          <select
+            class="form-select"
+            id="field_gestacao"
+            data-cy="gestacao"
+            name="gestacao"
+            formControlName="gestacao"
+            [compareWith]="compareGestacao"
+          >
+            <option [ngValue]="null"></option>
+            @for (gestacaoOption of gestacaosCollection(); track $index) {
+              <option [ngValue]="gestacaoOption">{{ gestacaoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_antecedenteDeSaudes" jhiTranslate="gestarmeApp.avaliacaoDaGestacao.antecedenteDeSaude"
+            >Antecedente De Saude</label
+          >
+          <select
+            class="form-select"
+            id="field_antecedenteDeSaudes"
+            data-cy="antecedenteDeSaude"
+            multiple
+            name="antecedenteDeSaudes"
+            formControlName="antecedenteDeSaudes"
+            [compareWith]="compareAntecedenteDeSaude"
+          >
+            @for (antecedenteDeSaudeOption of antecedenteDeSaudesSharedCollection(); track $index) {
+              <option [ngValue]="antecedenteDeSaudeOption">{{ antecedenteDeSaudeOption.nome }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

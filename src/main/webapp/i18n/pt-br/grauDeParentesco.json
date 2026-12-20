@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "grauDeParentesco": {
+      "home": {
+        "title": "Grau De Parentescos",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Grau De Parentesco",
+        "createOrEditLabel": "Criar ou editar Grau De Parentesco",
+        "notFound": "Nenhum Grau De Parentesco encontrado"
+      },
+      "created": "Um novo Grau De Parentesco foi criado com o identificador {{ param }}",
+      "updated": "Um Grau De Parentesco foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Grau De Parentesco foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Grau De Parentesco {{ id }}?"
+      },
+      "detail": {
+        "title": "Grau De Parentesco"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

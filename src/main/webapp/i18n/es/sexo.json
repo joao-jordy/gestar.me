@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "sexo": {
+      "home": {
+        "title": "Sexos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Sexo",
+        "createOrEditLabel": "Crear o editar Sexo",
+        "notFound": "Ningún Sexos encontrado"
+      },
+      "created": "Un nuevo Sexo ha sido creado con el identificador {{ param }}",
+      "updated": "Un Sexo ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Sexo ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Sexo {{ id }}?"
+      },
+      "detail": {
+        "title": "Sexo"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

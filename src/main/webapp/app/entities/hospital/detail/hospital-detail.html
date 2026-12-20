@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (hospital(); as hospitalRef) {
+      <div>
+        <h2 data-cy="hospitalDetailsHeading"><span jhiTranslate="gestarmeApp.hospital.detail.title">Hospital</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ hospitalRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.nome">Nome</span></dt>
+          <dd>
+            <span>{{ hospitalRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ hospitalRef.descricao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.logradouro">Logradouro</span></dt>
+          <dd>
+            <span>{{ hospitalRef.logradouro }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.numero">Numero</span></dt>
+          <dd>
+            <span>{{ hospitalRef.numero }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.complemento">Complemento</span></dt>
+          <dd>
+            <span>{{ hospitalRef.complemento }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.bairro">Bairro</span></dt>
+          <dd>
+            <span>{{ hospitalRef.bairro }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.cep">Cep</span></dt>
+          <dd>
+            <span>{{ hospitalRef.cep }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.cidade">Cidade</span></dt>
+          <dd>
+            <span>{{ hospitalRef.cidade }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.hospital.unidadeFederativa">Unidade Federativa</span></dt>
+          <dd>
+            @if (hospital()!.unidadeFederativa) {
+              <div>
+                <a [routerLink]="['/unidade-federativa', hospital()!.unidadeFederativa?.id, 'view']">{{
+                  hospitalRef.unidadeFederativa?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/hospital', hospitalRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

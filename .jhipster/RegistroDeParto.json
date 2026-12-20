@@ -1,0 +1,108 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235546"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "dataDoParto",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "duracaoEmHoras",
+      "fieldType": "Float"
+    },
+    {
+      "fieldName": "observacao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "RegistroDeParto",
+  "relationships": [
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "viaDeParto",
+      "otherEntityRelationshipName": "viaDePartoDesejada",
+      "relationshipName": "viaDePartoDesejada",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "viaDeParto",
+      "otherEntityRelationshipName": "viaDePartoRealizada",
+      "relationshipName": "viaDePartoRealizada",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "bebe",
+      "relationshipName": "bebe",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "doula",
+      "relationshipName": "doula",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "medico",
+      "otherEntityRelationshipName": "obstetra",
+      "relationshipName": "obstetra",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "medico",
+      "otherEntityRelationshipName": "pediatra",
+      "relationshipName": "pediatra",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "hospital",
+      "relationshipName": "hospital",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "posicaoDeParto",
+      "relationshipName": "posicaoDeParto",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "localDeNascimento",
+      "relationshipName": "localDeNascimento",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "intercorrenciaDoParto",
+      "otherEntityRelationshipName": "registroDeParto",
+      "relationshipName": "intercorrenciaDoParto",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "indicacaoDeCesarea",
+      "otherEntityRelationshipName": "registroDeParto",
+      "relationshipName": "indicacaoDeCesarea",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "intercorrenciaDaGestacao": {
+      "home": {
+        "title": "Intercorrencia Da Gestacaos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Intercorrencia Da Gestacao",
+        "createOrEditLabel": "Crear o editar Intercorrencia Da Gestacao",
+        "notFound": "Ningún Intercorrencia Da Gestacaos encontrado"
+      },
+      "created": "Un nuevo Intercorrencia Da Gestacao ha sido creado con el identificador {{ param }}",
+      "updated": "Un Intercorrencia Da Gestacao ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Intercorrencia Da Gestacao ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Intercorrencia Da Gestacao {{ id }}?"
+      },
+      "detail": {
+        "title": "Intercorrencia Da Gestacao"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

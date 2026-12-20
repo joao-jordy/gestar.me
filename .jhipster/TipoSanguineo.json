@@ -1,0 +1,19 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235606"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "TipoSanguineo",
+  "relationships": [],
+  "searchEngine": "no"
+}

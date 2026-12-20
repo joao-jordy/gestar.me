@@ -1,0 +1,46 @@
+{
+  "gestarmeApp": {
+    "gestante": {
+      "home": {
+        "title": "Gestantes",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Gestante",
+        "createOrEditLabel": "Criar ou editar Gestante",
+        "notFound": "Nenhum Gestante encontrado"
+      },
+      "created": "Um novo Gestante foi criado com o identificador {{ param }}",
+      "updated": "Um Gestante foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Gestante foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Gestante {{ id }}?"
+      },
+      "detail": {
+        "title": "Gestante"
+      },
+      "id": "ID",
+      "dataDeCadastro": "Data De Cadastro",
+      "nomeCompleto": "Nome Completo",
+      "cpf": "Cpf",
+      "rg": "Rg",
+      "dataDeNascimento": "Data De Nascimento",
+      "email": "Email",
+      "celular": "Celular",
+      "telefoneFixo": "Telefone Fixo",
+      "logradouro": "Logradouro",
+      "numero": "Numero",
+      "complemento": "Complemento",
+      "bairro": "Bairro",
+      "cep": "Cep",
+      "cidade": "Cidade",
+      "profissao": "Profissao",
+      "ocupacao": "Ocupacao",
+      "nivelDeEscolaridade": "Nivel De Escolaridade",
+      "planoDeSaude": "Plano De Saude",
+      "tipoSanguineo": "Tipo Sanguineo",
+      "estadoCivil": "Estado Civil",
+      "unidadeFederativa": "Unidade Federativa",
+      "gestacao": "Gestacao",
+      "bebe": "Bebe"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "planoDeSaude": {
+      "home": {
+        "title": "Plano De Saudes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Plano De Saude",
+        "createOrEditLabel": "Create or edit a Plano De Saude",
+        "notFound": "No Plano De Saudes found"
+      },
+      "created": "A new Plano De Saude is created with identifier {{ param }}",
+      "updated": "A Plano De Saude is updated with identifier {{ param }}",
+      "deleted": "A Plano De Saude is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Plano De Saude {{ id }}?"
+      },
+      "detail": {
+        "title": "Plano De Saude"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "codigo": "Codigo",
+      "descricao": "Descricao"
+    }
+  }
+}

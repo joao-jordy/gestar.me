@@ -1,0 +1,142 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (registroDeParto(); as registroDePartoRef) {
+      <div>
+        <h2 data-cy="registroDePartoDetailsHeading">
+          <span jhiTranslate="gestarmeApp.registroDeParto.detail.title">Registro De Parto</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ registroDePartoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.dataDoParto">Data Do Parto</span></dt>
+          <dd>
+            <span>{{ registroDePartoRef.dataDoParto | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.duracaoEmHoras">Duracao Em Horas</span></dt>
+          <dd>
+            <span>{{ registroDePartoRef.duracaoEmHoras }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.observacao">Observacao</span></dt>
+          <dd>
+            <span>{{ registroDePartoRef.observacao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.viaDePartoDesejada">Via De Parto Desejada</span></dt>
+          <dd>
+            @if (registroDeParto()!.viaDePartoDesejada) {
+              <div>
+                <a [routerLink]="['/via-de-parto', registroDeParto()!.viaDePartoDesejada?.id, 'view']">{{
+                  registroDePartoRef.viaDePartoDesejada?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.viaDePartoRealizada">Via De Parto Realizada</span></dt>
+          <dd>
+            @if (registroDeParto()!.viaDePartoRealizada) {
+              <div>
+                <a [routerLink]="['/via-de-parto', registroDeParto()!.viaDePartoRealizada?.id, 'view']">{{
+                  registroDePartoRef.viaDePartoRealizada?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.bebe">Bebe</span></dt>
+          <dd>
+            @if (registroDeParto()!.bebe) {
+              <div>
+                <a [routerLink]="['/bebe', registroDeParto()!.bebe?.id, 'view']">{{ registroDePartoRef.bebe?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.doula">Doula</span></dt>
+          <dd>
+            @if (registroDeParto()!.doula) {
+              <div>
+                <a [routerLink]="['/doula', registroDeParto()!.doula?.id, 'view']">{{ registroDePartoRef.doula?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.obstetra">Obstetra</span></dt>
+          <dd>
+            @if (registroDeParto()!.obstetra) {
+              <div>
+                <a [routerLink]="['/medico', registroDeParto()!.obstetra?.id, 'view']">{{ registroDePartoRef.obstetra?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.pediatra">Pediatra</span></dt>
+          <dd>
+            @if (registroDeParto()!.pediatra) {
+              <div>
+                <a [routerLink]="['/medico', registroDeParto()!.pediatra?.id, 'view']">{{ registroDePartoRef.pediatra?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.hospital">Hospital</span></dt>
+          <dd>
+            @if (registroDeParto()!.hospital) {
+              <div>
+                <a [routerLink]="['/hospital', registroDeParto()!.hospital?.id, 'view']">{{ registroDePartoRef.hospital?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.posicaoDeParto">Posicao De Parto</span></dt>
+          <dd>
+            @if (registroDeParto()!.posicaoDeParto) {
+              <div>
+                <a [routerLink]="['/posicao-de-parto', registroDeParto()!.posicaoDeParto?.id, 'view']">{{
+                  registroDePartoRef.posicaoDeParto?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.localDeNascimento">Local De Nascimento</span></dt>
+          <dd>
+            @if (registroDeParto()!.localDeNascimento) {
+              <div>
+                <a [routerLink]="['/local-de-nascimento', registroDeParto()!.localDeNascimento?.id, 'view']">{{
+                  registroDePartoRef.localDeNascimento?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.intercorrenciaDoParto">Intercorrencia Do Parto</span></dt>
+          <dd>
+            @for (intercorrenciaDoParto of registroDePartoRef.intercorrenciaDoPartos; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/intercorrencia-do-parto', intercorrenciaDoParto.id, 'view']">{{ intercorrenciaDoParto?.nome }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.registroDeParto.indicacaoDeCesarea">Indicacao De Cesarea</span></dt>
+          <dd>
+            @for (indicacaoDeCesarea of registroDePartoRef.indicacaoDeCesareas; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/indicacao-de-cesarea', indicacaoDeCesarea.id, 'view']">{{ indicacaoDeCesarea?.nome }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/registro-de-parto', registroDePartoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

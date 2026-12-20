@@ -1,0 +1,37 @@
+{
+  "gestarmeApp": {
+    "bebe": {
+      "home": {
+        "title": "Bebes",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Bebe",
+        "createOrEditLabel": "Crear o editar Bebe",
+        "notFound": "Ningún Bebes encontrado"
+      },
+      "created": "Un nuevo Bebe ha sido creado con el identificador {{ param }}",
+      "updated": "Un Bebe ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Bebe ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Bebe {{ id }}?"
+      },
+      "detail": {
+        "title": "Bebe"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "idadeGestacionalEmSemanas": "Idade Gestacional Em Semanas",
+      "pesoEmGramas": "Peso Em Gramas",
+      "alturaEmCentimetros": "Altura Em Centimetros",
+      "intervaloClampeamentoEmMinutos": "Intervalo Clampeamento Em Minutos",
+      "apgar": "Apgar",
+      "capurroEmSemanas": "Capurro Em Semanas",
+      "observacao": "Observacao",
+      "gestante": "Gestante",
+      "gestacao": "Gestacao",
+      "tipoSanguineo": "Tipo Sanguineo",
+      "sexo": "Sexo",
+      "aspectoDoRecemNascido": "Aspecto Do Recem Nascido",
+      "registroDeParto": "Registro De Parto"
+    }
+  }
+}

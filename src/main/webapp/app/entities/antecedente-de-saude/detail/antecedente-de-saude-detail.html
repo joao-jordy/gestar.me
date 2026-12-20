@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (antecedenteDeSaude(); as antecedenteDeSaudeRef) {
+      <div>
+        <h2 data-cy="antecedenteDeSaudeDetailsHeading">
+          <span jhiTranslate="gestarmeApp.antecedenteDeSaude.detail.title">Antecedente De Saude</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ antecedenteDeSaudeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.antecedenteDeSaude.nome">Nome</span></dt>
+          <dd>
+            <span>{{ antecedenteDeSaudeRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.antecedenteDeSaude.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ antecedenteDeSaudeRef.descricao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.antecedenteDeSaude.grauDeParentesco">Grau De Parentesco</span></dt>
+          <dd>
+            @if (antecedenteDeSaude()!.grauDeParentesco) {
+              <div>
+                <a [routerLink]="['/grau-de-parentesco', antecedenteDeSaude()!.grauDeParentesco?.id, 'view']">{{
+                  antecedenteDeSaudeRef.grauDeParentesco?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.antecedenteDeSaude.avaliacaoDaGestacao">Avaliacao Da Gestacao</span></dt>
+          <dd>
+            @for (avaliacaoDaGestacao of antecedenteDeSaudeRef.avaliacaoDaGestacaos; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/avaliacao-da-gestacao', avaliacaoDaGestacao.id, 'view']">{{ avaliacaoDaGestacao?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/antecedente-de-saude', antecedenteDeSaudeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

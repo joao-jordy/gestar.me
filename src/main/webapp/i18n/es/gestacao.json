@@ -1,0 +1,30 @@
+{
+  "gestarmeApp": {
+    "gestacao": {
+      "home": {
+        "title": "Gestacaos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Gestacao",
+        "createOrEditLabel": "Crear o editar Gestacao",
+        "notFound": "Ningún Gestacaos encontrado"
+      },
+      "created": "Un nuevo Gestacao ha sido creado con el identificador {{ param }}",
+      "updated": "Un Gestacao ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Gestacao ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Gestacao {{ id }}?"
+      },
+      "detail": {
+        "title": "Gestacao"
+      },
+      "id": "ID",
+      "dataUltimaMenstruacao": "Data Ultima Menstruacao",
+      "dataDePartoProvavel": "Data De Parto Provavel",
+      "dataDePartoUltrassom": "Data De Parto Ultrassom",
+      "observacao": "Observacao",
+      "gestante": "Gestante",
+      "avaliacaoDaGestacao": "Avaliacao Da Gestacao",
+      "bebe": "Bebe"
+    }
+  }
+}

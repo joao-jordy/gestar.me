@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "grauDeParentesco": {
+      "home": {
+        "title": "Grau De Parentescos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Grau De Parentesco",
+        "createOrEditLabel": "Create or edit a Grau De Parentesco",
+        "notFound": "No Grau De Parentescos found"
+      },
+      "created": "A new Grau De Parentesco is created with identifier {{ param }}",
+      "updated": "A Grau De Parentesco is updated with identifier {{ param }}",
+      "deleted": "A Grau De Parentesco is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Grau De Parentesco {{ id }}?"
+      },
+      "detail": {
+        "title": "Grau De Parentesco"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

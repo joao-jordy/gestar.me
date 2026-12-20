@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "posicaoDeParto": {
+      "home": {
+        "title": "Posicao De Partos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Posicao De Parto",
+        "createOrEditLabel": "Create or edit a Posicao De Parto",
+        "notFound": "No Posicao De Partos found"
+      },
+      "created": "A new Posicao De Parto is created with identifier {{ param }}",
+      "updated": "A Posicao De Parto is updated with identifier {{ param }}",
+      "deleted": "A Posicao De Parto is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Posicao De Parto {{ id }}?"
+      },
+      "detail": {
+        "title": "Posicao De Parto"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

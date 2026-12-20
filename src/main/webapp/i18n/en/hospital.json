@@ -1,0 +1,33 @@
+{
+  "gestarmeApp": {
+    "hospital": {
+      "home": {
+        "title": "Hospitals",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Hospital",
+        "createOrEditLabel": "Create or edit a Hospital",
+        "notFound": "No Hospitals found"
+      },
+      "created": "A new Hospital is created with identifier {{ param }}",
+      "updated": "A Hospital is updated with identifier {{ param }}",
+      "deleted": "A Hospital is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Hospital {{ id }}?"
+      },
+      "detail": {
+        "title": "Hospital"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "logradouro": "Logradouro",
+      "numero": "Numero",
+      "complemento": "Complemento",
+      "bairro": "Bairro",
+      "cep": "Cep",
+      "cidade": "Cidade",
+      "unidadeFederativa": "Unidade Federativa",
+      "registroDeParto": "Registro De Parto"
+    }
+  }
+}

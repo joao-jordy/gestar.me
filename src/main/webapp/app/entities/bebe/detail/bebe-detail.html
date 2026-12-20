@@ -1,0 +1,103 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (bebe(); as bebeRef) {
+      <div>
+        <h2 data-cy="bebeDetailsHeading"><span jhiTranslate="gestarmeApp.bebe.detail.title">Bebe</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ bebeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.nome">Nome</span></dt>
+          <dd>
+            <span>{{ bebeRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.idadeGestacionalEmSemanas">Idade Gestacional Em Semanas</span></dt>
+          <dd>
+            <span>{{ bebeRef.idadeGestacionalEmSemanas }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.pesoEmGramas">Peso Em Gramas</span></dt>
+          <dd>
+            <span>{{ bebeRef.pesoEmGramas }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.alturaEmCentimetros">Altura Em Centimetros</span></dt>
+          <dd>
+            <span>{{ bebeRef.alturaEmCentimetros }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.intervaloClampeamentoEmMinutos">Intervalo Clampeamento Em Minutos</span></dt>
+          <dd>
+            <span>{{ bebeRef.intervaloClampeamentoEmMinutos }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.apgar">Apgar</span></dt>
+          <dd>
+            <span>{{ bebeRef.apgar }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.capurroEmSemanas">Capurro Em Semanas</span></dt>
+          <dd>
+            <span>{{ bebeRef.capurroEmSemanas }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.observacao">Observacao</span></dt>
+          <dd>
+            <span>{{ bebeRef.observacao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.gestante">Gestante</span></dt>
+          <dd>
+            @if (bebe()!.gestante) {
+              <div>
+                <a [routerLink]="['/gestante', bebe()!.gestante?.id, 'view']">{{ bebeRef.gestante?.nomeCompleto }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.gestacao">Gestacao</span></dt>
+          <dd>
+            @if (bebe()!.gestacao) {
+              <div>
+                <a [routerLink]="['/gestacao', bebe()!.gestacao?.id, 'view']">{{ bebeRef.gestacao?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.tipoSanguineo">Tipo Sanguineo</span></dt>
+          <dd>
+            @if (bebe()!.tipoSanguineo) {
+              <div>
+                <a [routerLink]="['/tipo-sanguineo', bebe()!.tipoSanguineo?.id, 'view']">{{ bebeRef.tipoSanguineo?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.sexo">Sexo</span></dt>
+          <dd>
+            @if (bebe()!.sexo) {
+              <div>
+                <a [routerLink]="['/sexo', bebe()!.sexo?.id, 'view']">{{ bebeRef.sexo?.nome }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.bebe.aspectoDoRecemNascido">Aspecto Do Recem Nascido</span></dt>
+          <dd>
+            @for (aspectoDoRecemNascido of bebeRef.aspectoDoRecemNascidos; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/aspecto-do-recem-nascido', aspectoDoRecemNascido.id, 'view']">{{ aspectoDoRecemNascido?.nome }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/bebe', bebeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

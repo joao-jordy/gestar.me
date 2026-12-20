@@ -1,0 +1,19 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235603"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "UnidadeFederativa",
+  "relationships": [],
+  "searchEngine": "no"
+}

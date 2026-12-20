@@ -1,0 +1,28 @@
+@if (tipoSanguineo) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(tipoSanguineo.id)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="tipoSanguineoDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirme a exclusão</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-tipoSanguineo-heading"
+        jhiTranslate="gestarmeApp.tipoSanguineo.delete.question"
+        [translateValues]="{ id: tipoSanguineo.id }"
+      >
+        Tem certeza de que deseja excluir Tipo Sanguineo {{ tipoSanguineo.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-tipoSanguineo" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Excluir</span>
+      </button>
+    </div>
+  </form>
+}

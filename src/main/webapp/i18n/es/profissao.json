@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "profissao": {
+      "home": {
+        "title": "Profissaos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Profissao",
+        "createOrEditLabel": "Crear o editar Profissao",
+        "notFound": "Ningún Profissaos encontrado"
+      },
+      "created": "Un nuevo Profissao ha sido creado con el identificador {{ param }}",
+      "updated": "Un Profissao ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Profissao ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Profissao {{ id }}?"
+      },
+      "detail": {
+        "title": "Profissao"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

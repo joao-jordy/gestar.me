@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (avaliacaoDaGestacao(); as avaliacaoDaGestacaoRef) {
+      <div>
+        <h2 data-cy="avaliacaoDaGestacaoDetailsHeading">
+          <span jhiTranslate="gestarmeApp.avaliacaoDaGestacao.detail.title">Avaliacao Da Gestacao</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ avaliacaoDaGestacaoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.avaliacaoDaGestacao.dataDaAvaliacao">Data Da Avaliacao</span></dt>
+          <dd>
+            <span>{{ avaliacaoDaGestacaoRef.dataDaAvaliacao | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.avaliacaoDaGestacao.gestacao">Gestacao</span></dt>
+          <dd>
+            @if (avaliacaoDaGestacao()!.gestacao) {
+              <div>
+                <a [routerLink]="['/gestacao', avaliacaoDaGestacao()!.gestacao?.id, 'view']">{{ avaliacaoDaGestacaoRef.gestacao?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.avaliacaoDaGestacao.antecedenteDeSaude">Antecedente De Saude</span></dt>
+          <dd>
+            @for (antecedenteDeSaude of avaliacaoDaGestacaoRef.antecedenteDeSaudes; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/antecedente-de-saude', antecedenteDeSaude.id, 'view']">{{ antecedenteDeSaude?.nome }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/avaliacao-da-gestacao', avaliacaoDaGestacaoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

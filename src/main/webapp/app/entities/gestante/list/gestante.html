@@ -1,0 +1,287 @@
+<div>
+  <h2 id="page-heading" data-cy="GestanteHeading">
+    <span jhiTranslate="gestarmeApp.gestante.home.title">Gestantes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gestarmeApp.gestante.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-gestante"
+        [routerLink]="['/gestante/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gestarmeApp.gestante.home.createLabel">Criar novo Gestante</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (gestantes().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gestarmeApp.gestante.home.notFound">Nenhum Gestante encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">Código</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dataDeCadastro">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.dataDeCadastro">Data De Cadastro</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nomeCompleto">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.nomeCompleto">Nome Completo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cpf">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.cpf">Cpf</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rg">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.rg">Rg</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dataDeNascimento">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.dataDeNascimento">Data De Nascimento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.email">Email</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="celular">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.celular">Celular</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="telefoneFixo">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.telefoneFixo">Telefone Fixo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="logradouro">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.logradouro">Logradouro</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numero">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.numero">Numero</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="complemento">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.complemento">Complemento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="bairro">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.bairro">Bairro</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cep">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.cep">Cep</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cidade">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.cidade">Cidade</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="profissao.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.profissao">Profissao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ocupacao.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.ocupacao">Ocupacao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nivelDeEscolaridade.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.nivelDeEscolaridade">Nivel De Escolaridade</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="planoDeSaude.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.planoDeSaude">Plano De Saude</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoSanguineo.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.tipoSanguineo">Tipo Sanguineo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estadoCivil.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.estadoCivil">Estado Civil</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="unidadeFederativa.nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.gestante.unidadeFederativa">Unidade Federativa</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (gestante of gestantes(); track trackId(gestante)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/gestante', gestante.id, 'view']">{{ gestante.id }}</a>
+              </td>
+              <td>{{ gestante.dataDeCadastro | formatMediumDatetime }}</td>
+              <td>{{ gestante.nomeCompleto }}</td>
+              <td>{{ gestante.cpf }}</td>
+              <td>{{ gestante.rg }}</td>
+              <td>{{ gestante.dataDeNascimento | formatMediumDatetime }}</td>
+              <td>{{ gestante.email }}</td>
+              <td>{{ gestante.celular }}</td>
+              <td>{{ gestante.telefoneFixo }}</td>
+              <td>{{ gestante.logradouro }}</td>
+              <td>{{ gestante.numero }}</td>
+              <td>{{ gestante.complemento }}</td>
+              <td>{{ gestante.bairro }}</td>
+              <td>{{ gestante.cep }}</td>
+              <td>{{ gestante.cidade }}</td>
+              <td>
+                @if (gestante.profissao) {
+                  <div>
+                    <a [routerLink]="['/profissao', gestante.profissao.id, 'view']">{{ gestante.profissao.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (gestante.ocupacao) {
+                  <div>
+                    <a [routerLink]="['/ocupacao', gestante.ocupacao.id, 'view']">{{ gestante.ocupacao.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (gestante.nivelDeEscolaridade) {
+                  <div>
+                    <a [routerLink]="['/nivel-de-escolaridade', gestante.nivelDeEscolaridade.id, 'view']">{{
+                      gestante.nivelDeEscolaridade.nome
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (gestante.planoDeSaude) {
+                  <div>
+                    <a [routerLink]="['/plano-de-saude', gestante.planoDeSaude.id, 'view']">{{ gestante.planoDeSaude.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (gestante.tipoSanguineo) {
+                  <div>
+                    <a [routerLink]="['/tipo-sanguineo', gestante.tipoSanguineo.id, 'view']">{{ gestante.tipoSanguineo.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (gestante.estadoCivil) {
+                  <div>
+                    <a [routerLink]="['/estado-civil', gestante.estadoCivil.id, 'view']">{{ gestante.estadoCivil.nome }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (gestante.unidadeFederativa) {
+                  <div>
+                    <a [routerLink]="['/unidade-federativa', gestante.unidadeFederativa.id, 'view']">{{
+                      gestante.unidadeFederativa.nome
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/gestante', gestante.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a [routerLink]="['/gestante', gestante.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(gestante)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (gestantes().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

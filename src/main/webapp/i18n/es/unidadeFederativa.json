@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "unidadeFederativa": {
+      "home": {
+        "title": "Unidade Federativas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Unidade Federativa",
+        "createOrEditLabel": "Crear o editar Unidade Federativa",
+        "notFound": "Ningún Unidade Federativas encontrado"
+      },
+      "created": "Un nuevo Unidade Federativa ha sido creado con el identificador {{ param }}",
+      "updated": "Un Unidade Federativa ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Unidade Federativa ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Unidade Federativa {{ id }}?"
+      },
+      "detail": {
+        "title": "Unidade Federativa"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

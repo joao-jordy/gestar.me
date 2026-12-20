@@ -1,0 +1,223 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-bebe-heading" data-cy="BebeCreateUpdateHeading" jhiTranslate="gestarmeApp.bebe.home.createOrEditLabel">
+        Criar ou editar Bebe
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">Código</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nome" jhiTranslate="gestarmeApp.bebe.nome">Nome</label>
+          <input type="text" class="form-control" name="nome" id="field_nome" data-cy="nome" formControlName="nome" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_idadeGestacionalEmSemanas" jhiTranslate="gestarmeApp.bebe.idadeGestacionalEmSemanas"
+            >Idade Gestacional Em Semanas</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="idadeGestacionalEmSemanas"
+            id="field_idadeGestacionalEmSemanas"
+            data-cy="idadeGestacionalEmSemanas"
+            formControlName="idadeGestacionalEmSemanas"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_pesoEmGramas" jhiTranslate="gestarmeApp.bebe.pesoEmGramas">Peso Em Gramas</label>
+          <input
+            type="number"
+            class="form-control"
+            name="pesoEmGramas"
+            id="field_pesoEmGramas"
+            data-cy="pesoEmGramas"
+            formControlName="pesoEmGramas"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_alturaEmCentimetros" jhiTranslate="gestarmeApp.bebe.alturaEmCentimetros"
+            >Altura Em Centimetros</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="alturaEmCentimetros"
+            id="field_alturaEmCentimetros"
+            data-cy="alturaEmCentimetros"
+            formControlName="alturaEmCentimetros"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_intervaloClampeamentoEmMinutos"
+            jhiTranslate="gestarmeApp.bebe.intervaloClampeamentoEmMinutos"
+            >Intervalo Clampeamento Em Minutos</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="intervaloClampeamentoEmMinutos"
+            id="field_intervaloClampeamentoEmMinutos"
+            data-cy="intervaloClampeamentoEmMinutos"
+            formControlName="intervaloClampeamentoEmMinutos"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_apgar" jhiTranslate="gestarmeApp.bebe.apgar">Apgar</label>
+          <input type="text" class="form-control" name="apgar" id="field_apgar" data-cy="apgar" formControlName="apgar" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_capurroEmSemanas" jhiTranslate="gestarmeApp.bebe.capurroEmSemanas">Capurro Em Semanas</label>
+          <input
+            type="number"
+            class="form-control"
+            name="capurroEmSemanas"
+            id="field_capurroEmSemanas"
+            data-cy="capurroEmSemanas"
+            formControlName="capurroEmSemanas"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_observacao" jhiTranslate="gestarmeApp.bebe.observacao">Observacao</label>
+          <input
+            type="text"
+            class="form-control"
+            name="observacao"
+            id="field_observacao"
+            data-cy="observacao"
+            formControlName="observacao"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_gestante" jhiTranslate="gestarmeApp.bebe.gestante">Gestante</label>
+          <select
+            class="form-select"
+            id="field_gestante"
+            data-cy="gestante"
+            name="gestante"
+            formControlName="gestante"
+            [compareWith]="compareGestante"
+          >
+            @if (editForm.get(['gestante'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (gestanteOption of gestantesCollection(); track $index) {
+              <option [ngValue]="gestanteOption">{{ gestanteOption.nomeCompleto }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['gestante'])!.invalid && (editForm.get(['gestante'])!.dirty || editForm.get(['gestante'])!.touched)) {
+          <div>
+            @if (editForm.get(['gestante'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_gestacao" jhiTranslate="gestarmeApp.bebe.gestacao">Gestacao</label>
+          <select
+            class="form-select"
+            id="field_gestacao"
+            data-cy="gestacao"
+            name="gestacao"
+            formControlName="gestacao"
+            [compareWith]="compareGestacao"
+          >
+            @if (editForm.get(['gestacao'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (gestacaoOption of gestacaosCollection(); track $index) {
+              <option [ngValue]="gestacaoOption">{{ gestacaoOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['gestacao'])!.invalid && (editForm.get(['gestacao'])!.dirty || editForm.get(['gestacao'])!.touched)) {
+          <div>
+            @if (editForm.get(['gestacao'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_tipoSanguineo" jhiTranslate="gestarmeApp.bebe.tipoSanguineo">Tipo Sanguineo</label>
+          <select
+            class="form-select"
+            id="field_tipoSanguineo"
+            data-cy="tipoSanguineo"
+            name="tipoSanguineo"
+            formControlName="tipoSanguineo"
+            [compareWith]="compareTipoSanguineo"
+          >
+            <option [ngValue]="null"></option>
+            @for (tipoSanguineoOption of tipoSanguineosSharedCollection(); track $index) {
+              <option [ngValue]="tipoSanguineoOption">{{ tipoSanguineoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_sexo" jhiTranslate="gestarmeApp.bebe.sexo">Sexo</label>
+          <select class="form-select" id="field_sexo" data-cy="sexo" name="sexo" formControlName="sexo" [compareWith]="compareSexo">
+            <option [ngValue]="null"></option>
+            @for (sexoOption of sexosSharedCollection(); track $index) {
+              <option [ngValue]="sexoOption">{{ sexoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_aspectoDoRecemNascidos" jhiTranslate="gestarmeApp.bebe.aspectoDoRecemNascido">Aspecto Do Recem Nascido</label>
+          <select
+            class="form-select"
+            id="field_aspectoDoRecemNascidos"
+            data-cy="aspectoDoRecemNascido"
+            multiple
+            name="aspectoDoRecemNascidos"
+            formControlName="aspectoDoRecemNascidos"
+            [compareWith]="compareAspectoDoRecemNascido"
+          >
+            @for (aspectoDoRecemNascidoOption of aspectoDoRecemNascidosSharedCollection(); track $index) {
+              <option [ngValue]="aspectoDoRecemNascidoOption">{{ aspectoDoRecemNascidoOption.nome }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

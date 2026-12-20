@@ -1,0 +1,97 @@
+<div>
+  <h2 id="page-heading" data-cy="PosicaoDePartoHeading">
+    <span jhiTranslate="gestarmeApp.posicaoDeParto.home.title">Posicao De Partos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gestarmeApp.posicaoDeParto.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-posicao-de-parto"
+        [routerLink]="['/posicao-de-parto/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gestarmeApp.posicaoDeParto.home.createLabel">Criar novo Posicao De Parto</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (posicaoDePartos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gestarmeApp.posicaoDeParto.home.notFound">Nenhum Posicao De Parto encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">Código</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.posicaoDeParto.nome">Nome</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descricao">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.posicaoDeParto.descricao">Descricao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (posicaoDeParto of posicaoDePartos(); track trackId(posicaoDeParto)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/posicao-de-parto', posicaoDeParto.id, 'view']">{{ posicaoDeParto.id }}</a>
+              </td>
+              <td>{{ posicaoDeParto.nome }}</td>
+              <td>{{ posicaoDeParto.descricao }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/posicao-de-parto', posicaoDeParto.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/posicao-de-parto', posicaoDeParto.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(posicaoDeParto)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

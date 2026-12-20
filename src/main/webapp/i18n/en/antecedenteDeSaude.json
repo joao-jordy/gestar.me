@@ -1,0 +1,27 @@
+{
+  "gestarmeApp": {
+    "antecedenteDeSaude": {
+      "home": {
+        "title": "Antecedente De Saudes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Antecedente De Saude",
+        "createOrEditLabel": "Create or edit a Antecedente De Saude",
+        "notFound": "No Antecedente De Saudes found"
+      },
+      "created": "A new Antecedente De Saude is created with identifier {{ param }}",
+      "updated": "A Antecedente De Saude is updated with identifier {{ param }}",
+      "deleted": "A Antecedente De Saude is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Antecedente De Saude {{ id }}?"
+      },
+      "detail": {
+        "title": "Antecedente De Saude"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "grauDeParentesco": "Grau De Parentesco",
+      "avaliacaoDaGestacao": "Avaliacao Da Gestacao"
+    }
+  }
+}

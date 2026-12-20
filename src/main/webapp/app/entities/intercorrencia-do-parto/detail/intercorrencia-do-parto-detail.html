@@ -1,0 +1,49 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (intercorrenciaDoParto(); as intercorrenciaDoPartoRef) {
+      <div>
+        <h2 data-cy="intercorrenciaDoPartoDetailsHeading">
+          <span jhiTranslate="gestarmeApp.intercorrenciaDoParto.detail.title">Intercorrencia Do Parto</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ intercorrenciaDoPartoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.intercorrenciaDoParto.nome">Nome</span></dt>
+          <dd>
+            <span>{{ intercorrenciaDoPartoRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.intercorrenciaDoParto.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ intercorrenciaDoPartoRef.descricao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.intercorrenciaDoParto.registroDeParto">Registro De Parto</span></dt>
+          <dd>
+            @for (registroDeParto of intercorrenciaDoPartoRef.registroDePartos; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/registro-de-parto', registroDeParto.id, 'view']">{{ registroDeParto?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/intercorrencia-do-parto', intercorrenciaDoPartoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

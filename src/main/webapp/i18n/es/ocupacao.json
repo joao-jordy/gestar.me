@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "ocupacao": {
+      "home": {
+        "title": "Ocupacaos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Ocupacao",
+        "createOrEditLabel": "Crear o editar Ocupacao",
+        "notFound": "Ningún Ocupacaos encontrado"
+      },
+      "created": "Un nuevo Ocupacao ha sido creado con el identificador {{ param }}",
+      "updated": "Un Ocupacao ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Ocupacao ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Ocupacao {{ id }}?"
+      },
+      "detail": {
+        "title": "Ocupacao"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

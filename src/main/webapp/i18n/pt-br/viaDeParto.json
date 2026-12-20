@@ -1,0 +1,27 @@
+{
+  "gestarmeApp": {
+    "viaDeParto": {
+      "home": {
+        "title": "Via De Partos",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Via De Parto",
+        "createOrEditLabel": "Criar ou editar Via De Parto",
+        "notFound": "Nenhum Via De Parto encontrado"
+      },
+      "created": "Um novo Via De Parto foi criado com o identificador {{ param }}",
+      "updated": "Um Via De Parto foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Via De Parto foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Via De Parto {{ id }}?"
+      },
+      "detail": {
+        "title": "Via De Parto"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "viaDePartoDesejada": "Via De Parto Desejada",
+      "viaDePartoRealizada": "Via De Parto Realizada"
+    }
+  }
+}

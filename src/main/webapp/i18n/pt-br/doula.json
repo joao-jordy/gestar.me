@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "doula": {
+      "home": {
+        "title": "Doulas",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Doula",
+        "createOrEditLabel": "Criar ou editar Doula",
+        "notFound": "Nenhum Doula encontrado"
+      },
+      "created": "Um novo Doula foi criado com o identificador {{ param }}",
+      "updated": "Um Doula foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Doula foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Doula {{ id }}?"
+      },
+      "detail": {
+        "title": "Doula"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "registroDeParto": "Registro De Parto"
+    }
+  }
+}

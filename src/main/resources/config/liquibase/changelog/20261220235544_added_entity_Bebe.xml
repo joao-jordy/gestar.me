@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity Bebe.
+    -->
+    <changeSet id="20261220235544-1" author="jhipster">
+        <createTable tableName="bebe">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nome" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="idade_gestacional_em_semanas" type="${floatType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="peso_em_gramas" type="${floatType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="altura_em_centimetros" type="${floatType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="intervalo_clampeamento_em_minutos" type="${floatType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="apgar" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="capurro_em_semanas" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="observacao" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="gestante_id" type="bigint">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_bebe__gestante_id" />
+            </column>
+            <column name="gestacao_id" type="bigint">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_bebe__gestacao_id" />
+            </column>
+            <column name="tipo_sanguineo_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="sexo_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20261220235544-1-relations" author="jhipster">
+
+        <createTable tableName="rel_bebe__aspecto_do_recem_nascido">
+            <column name="aspecto_do_recem_nascido_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bebe_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="bebe_id, aspecto_do_recem_nascido_id" tableName="rel_bebe__aspecto_do_recem_nascido"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261220235544-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/bebe.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="bebe"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nome" type="string"/>
+            <column name="idade_gestacional_em_semanas" type="numeric"/>
+            <column name="peso_em_gramas" type="numeric"/>
+            <column name="altura_em_centimetros" type="numeric"/>
+            <column name="intervalo_clampeamento_em_minutos" type="numeric"/>
+            <column name="apgar" type="string"/>
+            <column name="capurro_em_semanas" type="numeric"/>
+            <column name="observacao" type="string"/>
+            <column name="gestante_id" type="numeric"/>
+            <column name="gestacao_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

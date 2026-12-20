@@ -1,0 +1,100 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-antecedente-de-saude-heading"
+        data-cy="AntecedenteDeSaudeCreateUpdateHeading"
+        jhiTranslate="gestarmeApp.antecedenteDeSaude.home.createOrEditLabel"
+      >
+        Criar ou editar Antecedente De Saude
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">Código</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nome" jhiTranslate="gestarmeApp.antecedenteDeSaude.nome">Nome</label>
+          <input type="text" class="form-control" name="nome" id="field_nome" data-cy="nome" formControlName="nome" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_descricao" jhiTranslate="gestarmeApp.antecedenteDeSaude.descricao">Descricao</label>
+          <input type="text" class="form-control" name="descricao" id="field_descricao" data-cy="descricao" formControlName="descricao" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_grauDeParentesco" jhiTranslate="gestarmeApp.antecedenteDeSaude.grauDeParentesco"
+            >Grau De Parentesco</label
+          >
+          <select
+            class="form-select"
+            id="field_grauDeParentesco"
+            data-cy="grauDeParentesco"
+            name="grauDeParentesco"
+            formControlName="grauDeParentesco"
+            [compareWith]="compareGrauDeParentesco"
+          >
+            @if (!editForm.get('grauDeParentesco')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (grauDeParentescoOption of grauDeParentescosSharedCollection(); track $index) {
+              <option [ngValue]="grauDeParentescoOption">{{ grauDeParentescoOption.nome }}</option>
+            }
+          </select>
+        </div>
+        @if (
+          editForm.get(['grauDeParentesco'])!.invalid &&
+          (editForm.get(['grauDeParentesco'])!.dirty || editForm.get(['grauDeParentesco'])!.touched)
+        ) {
+          <div>
+            @if (editForm.get(['grauDeParentesco'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label for="field_avaliacaoDaGestacaos" jhiTranslate="gestarmeApp.antecedenteDeSaude.avaliacaoDaGestacao"
+            >Avaliacao Da Gestacao</label
+          >
+          <select
+            class="form-select"
+            id="field_avaliacaoDaGestacaos"
+            data-cy="avaliacaoDaGestacao"
+            multiple
+            name="avaliacaoDaGestacaos"
+            formControlName="avaliacaoDaGestacaos"
+            [compareWith]="compareAvaliacaoDaGestacao"
+          >
+            @for (avaliacaoDaGestacaoOption of avaliacaoDaGestacaosSharedCollection(); track $index) {
+              <option [ngValue]="avaliacaoDaGestacaoOption">{{ avaliacaoDaGestacaoOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

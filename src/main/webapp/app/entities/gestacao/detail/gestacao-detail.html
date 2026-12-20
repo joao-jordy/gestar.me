@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (gestacao(); as gestacaoRef) {
+      <div>
+        <h2 data-cy="gestacaoDetailsHeading"><span jhiTranslate="gestarmeApp.gestacao.detail.title">Gestacao</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ gestacaoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.gestacao.dataUltimaMenstruacao">Data Ultima Menstruacao</span></dt>
+          <dd>
+            <span>{{ gestacaoRef.dataUltimaMenstruacao | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.gestacao.dataDePartoProvavel">Data De Parto Provavel</span></dt>
+          <dd>
+            <span>{{ gestacaoRef.dataDePartoProvavel | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.gestacao.dataDePartoUltrassom">Data De Parto Ultrassom</span></dt>
+          <dd>
+            <span>{{ gestacaoRef.dataDePartoUltrassom | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.gestacao.observacao">Observacao</span></dt>
+          <dd>
+            <span>{{ gestacaoRef.observacao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.gestacao.gestante">Gestante</span></dt>
+          <dd>
+            @if (gestacao()!.gestante) {
+              <div>
+                <a [routerLink]="['/gestante', gestacao()!.gestante?.id, 'view']">{{ gestacaoRef.gestante?.nomeCompleto }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/gestacao', gestacaoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

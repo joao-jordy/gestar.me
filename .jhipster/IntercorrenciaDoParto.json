@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235551"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "IntercorrenciaDoParto",
+  "relationships": [
+    {
+      "otherEntityField": "id",
+      "otherEntityName": "registroDeParto",
+      "otherEntityRelationshipName": "intercorrenciaDoParto",
+      "relationshipName": "registroDeParto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

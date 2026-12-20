@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (medico(); as medicoRef) {
+      <div>
+        <h2 data-cy="medicoDetailsHeading"><span jhiTranslate="gestarmeApp.medico.detail.title">Medico</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ medicoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.medico.nome">Nome</span></dt>
+          <dd>
+            <span>{{ medicoRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.medico.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ medicoRef.descricao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.medico.especialidadeMedica">Especialidade Medica</span></dt>
+          <dd>
+            @if (medico()!.especialidadeMedica) {
+              <div>
+                <a [routerLink]="['/especialidade-medica', medico()!.especialidadeMedica?.id, 'view']">{{
+                  medicoRef.especialidadeMedica?.nome
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/medico', medicoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

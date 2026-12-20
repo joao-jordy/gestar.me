@@ -1,0 +1,2 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    io.entrerios.gestarme.config.SqlTestContainersSpringContextCustomizerFactory

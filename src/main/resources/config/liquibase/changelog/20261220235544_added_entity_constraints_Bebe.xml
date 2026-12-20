@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Bebe.
+    -->
+    <changeSet id="20261220235544-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="gestante_id"
+                                 baseTableName="bebe"
+                                 constraintName="fk_bebe__gestante_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="gestante"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="gestacao_id"
+                                 baseTableName="bebe"
+                                 constraintName="fk_bebe__gestacao_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="gestacao"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tipo_sanguineo_id"
+                                 baseTableName="bebe"
+                                 constraintName="fk_bebe__tipo_sanguineo_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tipo_sanguineo"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="sexo_id"
+                                 baseTableName="bebe"
+                                 constraintName="fk_bebe__sexo_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="sexo"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="bebe_id"
+                                 baseTableName="rel_bebe__aspecto_do_recem_nascido"
+                                 constraintName="fk_rel_bebe__aspecto_do_recem_nascido__bebe_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="bebe"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="aspecto_do_recem_nascido_id"
+                                 baseTableName="rel_bebe__aspecto_do_recem_nascido"
+                                 constraintName="fk_rel_bebe__aspecto_do_recem_n__aspecto_do_recem_nascido_59_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="aspecto_do_recem_nascido"
+                                 />
+    </changeSet>
+</databaseChangeLog>

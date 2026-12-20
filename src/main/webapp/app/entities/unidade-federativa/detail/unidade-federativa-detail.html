@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (unidadeFederativa(); as unidadeFederativaRef) {
+      <div>
+        <h2 data-cy="unidadeFederativaDetailsHeading">
+          <span jhiTranslate="gestarmeApp.unidadeFederativa.detail.title">Unidade Federativa</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ unidadeFederativaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.unidadeFederativa.nome">Nome</span></dt>
+          <dd>
+            <span>{{ unidadeFederativaRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.unidadeFederativa.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ unidadeFederativaRef.descricao }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/unidade-federativa', unidadeFederativaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

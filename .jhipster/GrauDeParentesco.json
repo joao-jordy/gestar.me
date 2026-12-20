@@ -1,0 +1,19 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235558"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "GrauDeParentesco",
+  "relationships": [],
+  "searchEngine": "no"
+}

@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235549"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "AntecedenteDeSaude",
+  "relationships": [
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "grauDeParentesco",
+      "relationshipName": "grauDeParentesco",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "id",
+      "otherEntityName": "avaliacaoDaGestacao",
+      "otherEntityRelationshipName": "antecedenteDeSaude",
+      "relationshipName": "avaliacaoDaGestacao",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

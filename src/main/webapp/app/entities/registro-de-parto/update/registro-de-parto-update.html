@@ -1,0 +1,273 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-registro-de-parto-heading"
+        data-cy="RegistroDePartoCreateUpdateHeading"
+        jhiTranslate="gestarmeApp.registroDeParto.home.createOrEditLabel"
+      >
+        Criar ou editar Registro De Parto
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">Código</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataDoParto" jhiTranslate="gestarmeApp.registroDeParto.dataDoParto">Data Do Parto</label>
+          <div class="d-flex">
+            <input
+              id="field_dataDoParto"
+              data-cy="dataDoParto"
+              type="datetime-local"
+              class="form-control"
+              name="dataDoParto"
+              formControlName="dataDoParto"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_duracaoEmHoras" jhiTranslate="gestarmeApp.registroDeParto.duracaoEmHoras"
+            >Duracao Em Horas</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="duracaoEmHoras"
+            id="field_duracaoEmHoras"
+            data-cy="duracaoEmHoras"
+            formControlName="duracaoEmHoras"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_observacao" jhiTranslate="gestarmeApp.registroDeParto.observacao">Observacao</label>
+          <input
+            type="text"
+            class="form-control"
+            name="observacao"
+            id="field_observacao"
+            data-cy="observacao"
+            formControlName="observacao"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_viaDePartoDesejada" jhiTranslate="gestarmeApp.registroDeParto.viaDePartoDesejada"
+            >Via De Parto Desejada</label
+          >
+          <select
+            class="form-select"
+            id="field_viaDePartoDesejada"
+            data-cy="viaDePartoDesejada"
+            name="viaDePartoDesejada"
+            formControlName="viaDePartoDesejada"
+            [compareWith]="compareViaDeParto"
+          >
+            <option [ngValue]="null"></option>
+            @for (viaDePartoOption of viaDePartoDesejadasCollection(); track $index) {
+              <option [ngValue]="viaDePartoOption">{{ viaDePartoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_viaDePartoRealizada" jhiTranslate="gestarmeApp.registroDeParto.viaDePartoRealizada"
+            >Via De Parto Realizada</label
+          >
+          <select
+            class="form-select"
+            id="field_viaDePartoRealizada"
+            data-cy="viaDePartoRealizada"
+            name="viaDePartoRealizada"
+            formControlName="viaDePartoRealizada"
+            [compareWith]="compareViaDeParto"
+          >
+            <option [ngValue]="null"></option>
+            @for (viaDePartoOption of viaDePartoRealizadasCollection(); track $index) {
+              <option [ngValue]="viaDePartoOption">{{ viaDePartoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_bebe" jhiTranslate="gestarmeApp.registroDeParto.bebe">Bebe</label>
+          <select class="form-select" id="field_bebe" data-cy="bebe" name="bebe" formControlName="bebe" [compareWith]="compareBebe">
+            @if (editForm.get(['bebe'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (bebeOption of bebesCollection(); track $index) {
+              <option [ngValue]="bebeOption">{{ bebeOption.nome }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['bebe'])!.invalid && (editForm.get(['bebe'])!.dirty || editForm.get(['bebe'])!.touched)) {
+          <div>
+            @if (editForm.get(['bebe'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_doula" jhiTranslate="gestarmeApp.registroDeParto.doula">Doula</label>
+          <select class="form-select" id="field_doula" data-cy="doula" name="doula" formControlName="doula" [compareWith]="compareDoula">
+            <option [ngValue]="null"></option>
+            @for (doulaOption of doulasCollection(); track $index) {
+              <option [ngValue]="doulaOption">{{ doulaOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_obstetra" jhiTranslate="gestarmeApp.registroDeParto.obstetra">Obstetra</label>
+          <select
+            class="form-select"
+            id="field_obstetra"
+            data-cy="obstetra"
+            name="obstetra"
+            formControlName="obstetra"
+            [compareWith]="compareMedico"
+          >
+            <option [ngValue]="null"></option>
+            @for (medicoOption of obstetrasCollection(); track $index) {
+              <option [ngValue]="medicoOption">{{ medicoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_pediatra" jhiTranslate="gestarmeApp.registroDeParto.pediatra">Pediatra</label>
+          <select
+            class="form-select"
+            id="field_pediatra"
+            data-cy="pediatra"
+            name="pediatra"
+            formControlName="pediatra"
+            [compareWith]="compareMedico"
+          >
+            <option [ngValue]="null"></option>
+            @for (medicoOption of pediatrasCollection(); track $index) {
+              <option [ngValue]="medicoOption">{{ medicoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_hospital" jhiTranslate="gestarmeApp.registroDeParto.hospital">Hospital</label>
+          <select
+            class="form-select"
+            id="field_hospital"
+            data-cy="hospital"
+            name="hospital"
+            formControlName="hospital"
+            [compareWith]="compareHospital"
+          >
+            <option [ngValue]="null"></option>
+            @for (hospitalOption of hospitalsCollection(); track $index) {
+              <option [ngValue]="hospitalOption">{{ hospitalOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_posicaoDeParto" jhiTranslate="gestarmeApp.registroDeParto.posicaoDeParto"
+            >Posicao De Parto</label
+          >
+          <select
+            class="form-select"
+            id="field_posicaoDeParto"
+            data-cy="posicaoDeParto"
+            name="posicaoDeParto"
+            formControlName="posicaoDeParto"
+            [compareWith]="comparePosicaoDeParto"
+          >
+            <option [ngValue]="null"></option>
+            @for (posicaoDePartoOption of posicaoDePartosSharedCollection(); track $index) {
+              <option [ngValue]="posicaoDePartoOption">{{ posicaoDePartoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_localDeNascimento" jhiTranslate="gestarmeApp.registroDeParto.localDeNascimento"
+            >Local De Nascimento</label
+          >
+          <select
+            class="form-select"
+            id="field_localDeNascimento"
+            data-cy="localDeNascimento"
+            name="localDeNascimento"
+            formControlName="localDeNascimento"
+            [compareWith]="compareLocalDeNascimento"
+          >
+            <option [ngValue]="null"></option>
+            @for (localDeNascimentoOption of localDeNascimentosSharedCollection(); track $index) {
+              <option [ngValue]="localDeNascimentoOption">{{ localDeNascimentoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_intercorrenciaDoPartos" jhiTranslate="gestarmeApp.registroDeParto.intercorrenciaDoParto"
+            >Intercorrencia Do Parto</label
+          >
+          <select
+            class="form-select"
+            id="field_intercorrenciaDoPartos"
+            data-cy="intercorrenciaDoParto"
+            multiple
+            name="intercorrenciaDoPartos"
+            formControlName="intercorrenciaDoPartos"
+            [compareWith]="compareIntercorrenciaDoParto"
+          >
+            @for (intercorrenciaDoPartoOption of intercorrenciaDoPartosSharedCollection(); track $index) {
+              <option [ngValue]="intercorrenciaDoPartoOption">{{ intercorrenciaDoPartoOption.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_indicacaoDeCesareas" jhiTranslate="gestarmeApp.registroDeParto.indicacaoDeCesarea">Indicacao De Cesarea</label>
+          <select
+            class="form-select"
+            id="field_indicacaoDeCesareas"
+            data-cy="indicacaoDeCesarea"
+            multiple
+            name="indicacaoDeCesareas"
+            formControlName="indicacaoDeCesareas"
+            [compareWith]="compareIndicacaoDeCesarea"
+          >
+            @for (indicacaoDeCesareaOption of indicacaoDeCesareasSharedCollection(); track $index) {
+              <option [ngValue]="indicacaoDeCesareaOption">{{ indicacaoDeCesareaOption.nome }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

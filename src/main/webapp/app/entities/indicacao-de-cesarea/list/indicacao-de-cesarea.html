@@ -1,0 +1,112 @@
+<div>
+  <h2 id="page-heading" data-cy="IndicacaoDeCesareaHeading">
+    <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.home.title">Indicacao De Cesareas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-indicacao-de-cesarea"
+        [routerLink]="['/indicacao-de-cesarea/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.home.createLabel">Criar novo Indicacao De Cesarea</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (indicacaoDeCesareas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.home.notFound">Nenhum Indicacao De Cesarea encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">Código</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nome">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.nome">Nome</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descricao">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.descricao">Descricao</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col">
+              <div class="d-flex">
+                <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.registroDeParto">Registro De Parto</span>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (indicacaoDeCesarea of indicacaoDeCesareas(); track trackId(indicacaoDeCesarea)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/indicacao-de-cesarea', indicacaoDeCesarea.id, 'view']">{{ indicacaoDeCesarea.id }}</a>
+              </td>
+              <td>{{ indicacaoDeCesarea.nome }}</td>
+              <td>{{ indicacaoDeCesarea.descricao }}</td>
+              <td>
+                @for (registroDeParto of indicacaoDeCesarea.registroDePartos; track $index; let last = $last) {
+                  <span>
+                    <a class="form-control-static" [routerLink]="['/registro-de-parto', registroDeParto.id, 'view']">{{
+                      registroDeParto.id
+                    }}</a
+                    >{{ last ? '' : ', ' }}
+                  </span>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/indicacao-de-cesarea', indicacaoDeCesarea.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/indicacao-de-cesarea', indicacaoDeCesarea.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(indicacaoDeCesarea)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

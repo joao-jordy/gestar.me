@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "indicacaoDeCesarea": {
+      "home": {
+        "title": "Indicacao De Cesareas",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Indicacao De Cesarea",
+        "createOrEditLabel": "Create or edit a Indicacao De Cesarea",
+        "notFound": "No Indicacao De Cesareas found"
+      },
+      "created": "A new Indicacao De Cesarea is created with identifier {{ param }}",
+      "updated": "A Indicacao De Cesarea is updated with identifier {{ param }}",
+      "deleted": "A Indicacao De Cesarea is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Indicacao De Cesarea {{ id }}?"
+      },
+      "detail": {
+        "title": "Indicacao De Cesarea"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "registroDeParto": "Registro De Parto"
+    }
+  }
+}

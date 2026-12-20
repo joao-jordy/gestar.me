@@ -1,0 +1,49 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (indicacaoDeCesarea(); as indicacaoDeCesareaRef) {
+      <div>
+        <h2 data-cy="indicacaoDeCesareaDetailsHeading">
+          <span jhiTranslate="gestarmeApp.indicacaoDeCesarea.detail.title">Indicacao De Cesarea</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ indicacaoDeCesareaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.indicacaoDeCesarea.nome">Nome</span></dt>
+          <dd>
+            <span>{{ indicacaoDeCesareaRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.indicacaoDeCesarea.descricao">Descricao</span></dt>
+          <dd>
+            <span>{{ indicacaoDeCesareaRef.descricao }}</span>
+          </dd>
+          <dt><span jhiTranslate="gestarmeApp.indicacaoDeCesarea.registroDeParto">Registro De Parto</span></dt>
+          <dd>
+            @for (registroDeParto of indicacaoDeCesareaRef.registroDePartos; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/registro-de-parto', registroDeParto.id, 'view']">{{ registroDeParto?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/indicacao-de-cesarea', indicacaoDeCesareaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235543"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "dataUltimaMenstruacao",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "dataDePartoProvavel",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "dataDePartoUltrassom",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "observacao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Gestacao",
+  "relationships": [
+    {
+      "otherEntityField": "nomeCompleto",
+      "otherEntityName": "gestante",
+      "relationshipName": "gestante",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no"
+}

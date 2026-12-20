@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "avaliacaoDaGestacao": {
+      "home": {
+        "title": "Avaliacao Da Gestacaos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Avaliacao Da Gestacao",
+        "createOrEditLabel": "Crear o editar Avaliacao Da Gestacao",
+        "notFound": "Ningún Avaliacao Da Gestacaos encontrado"
+      },
+      "created": "Un nuevo Avaliacao Da Gestacao ha sido creado con el identificador {{ param }}",
+      "updated": "Un Avaliacao Da Gestacao ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Avaliacao Da Gestacao ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Avaliacao Da Gestacao {{ id }}?"
+      },
+      "detail": {
+        "title": "Avaliacao Da Gestacao"
+      },
+      "id": "ID",
+      "dataDaAvaliacao": "Data Da Avaliacao",
+      "gestacao": "Gestacao",
+      "antecedenteDeSaude": "Antecedente De Saude"
+    }
+  }
+}

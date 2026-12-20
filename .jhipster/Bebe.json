@@ -1,0 +1,82 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235544"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "idadeGestacionalEmSemanas",
+      "fieldType": "Float"
+    },
+    {
+      "fieldName": "pesoEmGramas",
+      "fieldType": "Float"
+    },
+    {
+      "fieldName": "alturaEmCentimetros",
+      "fieldType": "Float"
+    },
+    {
+      "fieldName": "intervaloClampeamentoEmMinutos",
+      "fieldType": "Float"
+    },
+    {
+      "fieldName": "apgar",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "capurroEmSemanas",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "observacao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Bebe",
+  "relationships": [
+    {
+      "otherEntityField": "nomeCompleto",
+      "otherEntityName": "gestante",
+      "relationshipName": "gestante",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "id",
+      "otherEntityName": "gestacao",
+      "relationshipName": "gestacao",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "tipoSanguineo",
+      "relationshipName": "tipoSanguineo",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "sexo",
+      "relationshipName": "sexo",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "aspectoDoRecemNascido",
+      "otherEntityRelationshipName": "bebe",
+      "relationshipName": "aspectoDoRecemNascido",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

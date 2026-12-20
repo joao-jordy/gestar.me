@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "nivelDeEscolaridade": {
+      "home": {
+        "title": "Nivel De Escolaridades",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Nivel De Escolaridade",
+        "createOrEditLabel": "Crear o editar Nivel De Escolaridade",
+        "notFound": "Ningún Nivel De Escolaridades encontrado"
+      },
+      "created": "Un nuevo Nivel De Escolaridade ha sido creado con el identificador {{ param }}",
+      "updated": "Un Nivel De Escolaridade ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Nivel De Escolaridade ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Nivel De Escolaridade {{ id }}?"
+      },
+      "detail": {
+        "title": "Nivel De Escolaridade"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

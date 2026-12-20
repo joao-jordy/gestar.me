@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "especialidadeMedica": {
+      "home": {
+        "title": "Especialidade Medicas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Especialidade Medica",
+        "createOrEditLabel": "Crear o editar Especialidade Medica",
+        "notFound": "Ningún Especialidade Medicas encontrado"
+      },
+      "created": "Un nuevo Especialidade Medica ha sido creado con el identificador {{ param }}",
+      "updated": "Un Especialidade Medica ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Especialidade Medica ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Especialidade Medica {{ id }}?"
+      },
+      "detail": {
+        "title": "Especialidade Medica"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}

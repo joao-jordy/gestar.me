@@ -1,0 +1,26 @@
+{
+  "gestarmeApp": {
+    "intercorrenciaDoParto": {
+      "home": {
+        "title": "Intercorrencia Do Partos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Intercorrencia Do Parto",
+        "createOrEditLabel": "Create or edit a Intercorrencia Do Parto",
+        "notFound": "No Intercorrencia Do Partos found"
+      },
+      "created": "A new Intercorrencia Do Parto is created with identifier {{ param }}",
+      "updated": "A Intercorrencia Do Parto is updated with identifier {{ param }}",
+      "deleted": "A Intercorrencia Do Parto is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Intercorrencia Do Parto {{ id }}?"
+      },
+      "detail": {
+        "title": "Intercorrencia Do Parto"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao",
+      "registroDeParto": "Registro De Parto"
+    }
+  }
+}

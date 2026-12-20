@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Gestante.
+    -->
+    <changeSet id="20261220235541-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="profissao_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__profissao_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="profissao"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="ocupacao_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__ocupacao_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="ocupacao"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="nivel_de_escolaridade_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__nivel_de_escolaridade_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="nivel_de_escolaridade"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plano_de_saude_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__plano_de_saude_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plano_de_saude"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tipo_sanguineo_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__tipo_sanguineo_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tipo_sanguineo"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="estado_civil_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__estado_civil_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="estado_civil"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="unidade_federativa_id"
+                                 baseTableName="gestante"
+                                 constraintName="fk_gestante__unidade_federativa_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="unidade_federativa"
+                                 />
+    </changeSet>
+</databaseChangeLog>

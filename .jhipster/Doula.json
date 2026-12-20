@@ -1,0 +1,19 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235547"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Doula",
+  "relationships": [],
+  "searchEngine": "no"
+}

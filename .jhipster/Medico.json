@@ -1,0 +1,42 @@
+{
+  "annotations": {
+    "changelogDate": "20261220235548"
+  },
+  "applications": ["*"],
+  "fields": [
+    {
+      "fieldName": "nome",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "descricao",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Medico",
+  "relationships": [
+    {
+      "otherEntityField": "nome",
+      "otherEntityName": "especialidadeMedica",
+      "relationshipName": "especialidadeMedica",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "registroDeParto",
+      "otherEntityRelationshipName": "obstetra",
+      "relationshipName": "obstetra",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "registroDeParto",
+      "otherEntityRelationshipName": "pediatra",
+      "relationshipName": "pediatra",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

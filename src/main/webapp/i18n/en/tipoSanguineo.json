@@ -1,0 +1,25 @@
+{
+  "gestarmeApp": {
+    "tipoSanguineo": {
+      "home": {
+        "title": "Tipo Sanguineos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Tipo Sanguineo",
+        "createOrEditLabel": "Create or edit a Tipo Sanguineo",
+        "notFound": "No Tipo Sanguineos found"
+      },
+      "created": "A new Tipo Sanguineo is created with identifier {{ param }}",
+      "updated": "A Tipo Sanguineo is updated with identifier {{ param }}",
+      "deleted": "A Tipo Sanguineo is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Tipo Sanguineo {{ id }}?"
+      },
+      "detail": {
+        "title": "Tipo Sanguineo"
+      },
+      "id": "ID",
+      "nome": "Nome",
+      "descricao": "Descricao"
+    }
+  }
+}
