@@ -21,6 +21,7 @@ O Gestar.me organiza, em um único prontuário operacional, quem é a gestante, 
 - Visão do usuário: papéis, menu, jornadas e vocabulário das telas.
 - Visão técnica: stack, modelo, cardinalidades, geração, execução e deploy.
 - A versão em inglês, logo abaixo, cobre as três perspectivas de forma completa, porém mais compacta. O detalhe operacional está em português, idioma da aplicação.
+- Para os achados priorizados e o plano de migração executável em etapas pequenas, veja [`docs/IMPLEMENTATION_REVIEW_AND_MIGRATION.md`](docs/IMPLEMENTATION_REVIEW_AND_MIGRATION.md).
 
 ---
 
