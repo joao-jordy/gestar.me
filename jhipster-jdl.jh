@@ -18,7 +18,6 @@ application {
         enableTranslation true
         nativeLanguage pt-br
         languages [pt-br, en, es]
-        testFrameworks [cypress]
     }
     entities *
 }
