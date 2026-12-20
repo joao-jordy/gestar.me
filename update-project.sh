@@ -65,8 +65,9 @@ generate() {
   (
     cd "$OUTPUT_DIR"
     npx --yes "generator-jhipster@$JHIPSTER_VERSION" jdl jhipster-jdl.jh \
-      --skip-prompts \
-      --force
+      --defaults \
+      --skip-checks \
+      --skip-git
   )
 
   echo "Generation completed in $OUTPUT_DIR"
