@@ -59,7 +59,6 @@ generate() {
   rm -rf -- "$OUTPUT_DIR"
   mkdir -p "$OUTPUT_DIR"
   cp jhipster-jdl.jh "$OUTPUT_DIR/jhipster-jdl.jh"
-  cp .yo-rc.json "$OUTPUT_DIR/.yo-rc.json"
 
   printf 'Generating JHipster %s in %s\n' "$JHIPSTER_VERSION" "$OUTPUT_DIR"
   (
