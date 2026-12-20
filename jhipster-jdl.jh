@@ -15,9 +15,6 @@ application {
         searchEngine no
         messageBroker no
         serviceDiscoveryType no
-        enableTranslation true
-        nativeLanguage pt-br
-        languages [pt-br, en, es]
     }
     entities *
 }
