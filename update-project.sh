@@ -1,46 +1,88 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-function configureCustomizations() {
+set -Eeuo pipefail
 
-    printf "\nAplicando Customizações\n"
-     
-    cp -R custom/* .
+JHIPSTER_VERSION="${JHIPSTER_VERSION:-9.5.0}"
+OUTPUT_DIR="${OUTPUT_DIR:-.build/generated}"
 
-    ./setup-default-data.sh
+usage() {
+  cat <<'EOF'
+Usage: ./update-project.sh [--generate]
 
+Safely preserves the checked-out source and only generates in an isolated
+directory. It never commits, pushes, resets, cleans, or pulls Git state.
+
+Options:
+  --generate  Generate a JHipster application in .build/generated
+  --help      Show this help
+
+Environment:
+  JHIPSTER_VERSION  JHipster CLI version (default: 9.5.0)
+  OUTPUT_DIR        Isolated output directory (default: .build/generated)
+EOF
 }
 
-rm -fr src/ webpack/
+require_clean_worktree() {
+  if [[ -n "$(git status --porcelain)" ]]; then
+    echo "Refusing to generate: the worktree is not clean." >&2
+    exit 1
+  fi
+}
 
-git add jhipster-jdl.jh
+require_jdl() {
+  if [[ ! -f jhipster-jdl.jh ]]; then
+    echo "Refusing to generate: jhipster-jdl.jh is missing." >&2
+    exit 1
+  fi
+}
 
-git commit -m "atualização de jhipster-jdl.jh"
+require_toolchain() {
+  command -v node >/dev/null || {
+    echo "Node.js 24 LTS or the version required by JHipster $JHIPSTER_VERSION is required." >&2
+    exit 1
+  }
+  command -v java >/dev/null || {
+    echo "A supported JDK is required." >&2
+    exit 1
+  }
+  command -v npx >/dev/null || {
+    echo "npm/npx is required." >&2
+    exit 1
+  }
+}
 
-git add custom
+generate() {
+  require_clean_worktree
+  require_jdl
+  require_toolchain
 
-git commit -m "atualização de customizações"
+  rm -rf -- "$OUTPUT_DIR"
+  mkdir -p "$OUTPUT_DIR"
+  cp jhipster-jdl.jh "$OUTPUT_DIR/jhipster-jdl.jh"
+  cp .yo-rc.json "$OUTPUT_DIR/.yo-rc.json"
 
-git push origin master
+  printf 'Generating JHipster %s in %s\n' "$JHIPSTER_VERSION" "$OUTPUT_DIR"
+  (
+    cd "$OUTPUT_DIR"
+    npx --yes "generator-jhipster@$JHIPSTER_VERSION" jdl jhipster-jdl.jh \
+      --skip-prompts \
+      --force
+  )
 
-git reset --hard HEAD
+  echo "Generation completed in $OUTPUT_DIR"
+  echo "Review the generated diff manually before integrating any custom files."
+}
 
-git clean -fd
-
-git fetch 
-
-git pull --rebase
-
-jhipster --skip-prompts --force
-
-jhipster import-jdl jhipster-jdl.jh --skip-prompts --force
-
-if [ "${1}" != "nocustom" ]; then
-    configureCustomizations
-fi
-
-mvn clean && ./mvnw #package #-Pprod
-
-#nohup xdg-open "http://localhost:8080" >/dev/null 2>&1 
-
-#nohup xdg-open "http://localhost:8080/h2-console" >/dev/null 2>&1
-
+case "${1:-}" in
+  ""|--help|-h)
+    usage
+    ;;
+  --generate)
+    generate
+    ;;
+  *)
+    echo "Unknown argument: $1" >&2
+    usage
+    exit 2
+    ;;
+esac
