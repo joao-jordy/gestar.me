@@ -228,8 +228,6 @@ relationship ManyToMany {
 
     Bebe{AspectoDoRecemNascido(nome)} to AspectoDoRecemNascido{Bebe(id)}
 
-    Gestacao{Bebe(nome)} to Bebe{Gestacao(id)}
-
     RegistroDeParto{IntercorrenciaDoParto(nome)} to IntercorrenciaDoParto{RegistroDeParto(id)}
     RegistroDeParto{IndicacaoDeCesarea(nome)} to IndicacaoDeCesarea{RegistroDeParto(id)}
 }
