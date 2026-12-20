@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 
-JHIPSTER_VERSION="${JHIPSTER_VERSION:-9.5.0}"
+JHIPSTER_VERSION="${JHIPSTER_VERSION:-9.4.0}"
 OUTPUT_DIR="${OUTPUT_DIR:-.build/generated}"
 
 usage() {
@@ -73,7 +73,7 @@ generate() {
       --defaults \
       --skip-checks \
       --skip-git
-    npx --yes "generator-jhipster@$JHIPSTER_VERSION" jdl jhipster-jdl.jh \
+    yes y | npx --yes "generator-jhipster@$JHIPSTER_VERSION" jdl jhipster-jdl.jh \
       --ignore-application \
       --defaults \
       --skip-checks \
