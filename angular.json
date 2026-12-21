@@ -107,6 +107,7 @@
             "coverageReporters": ["text", "lcov"],
             "reporters": ["default", ["vitest-sonar-reporter", { "outputFile": "./target/test-results/TESTS-results-sonar-vitest.xml" }]],
             "watch": false,
+            "setupFiles": ["src/test/javascript/setup-vitest.ts"],
             "tsConfig": "tsconfig.spec.json"
           }
         }

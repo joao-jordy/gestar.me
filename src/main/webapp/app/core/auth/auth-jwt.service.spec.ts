@@ -23,6 +23,10 @@ describe('Auth JWT', () => {
   });
 
   describe('Get Token', () => {
+    beforeEach(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
     it('should return empty token if not found in local storage nor session storage', () => {
       const result = service.getToken();
       expect(result).toEqual('');
