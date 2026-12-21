@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   }
 
   const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
-  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+  if (!user || !user.active || !(await bcrypt.compare(password, user.passwordHash))) {
     return NextResponse.json({ error: "Credenciais inválidas." }, { status: 401 });
   }
 
@@ -30,7 +30,13 @@ export async function POST(request: Request) {
     id: user.id,
     name: user.name,
     email: user.email,
-    role: user.role === "ROLE_ADMIN" ? "ROLE_ADMIN" : "ROLE_USER",
+    role:
+      user.role === "ROLE_ADMIN" ||
+      user.role === "ROLE_SECRETARIA" ||
+      user.role === "ROLE_ESPECIALISTA" ||
+      user.role === "ROLE_GESTOR"
+        ? user.role
+        : "ROLE_USER",
   });
   await setSessionCookie(token);
   return NextResponse.json({ ok: true });

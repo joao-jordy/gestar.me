@@ -1,0 +1,24 @@
+{
+  "gestantes": [
+    {
+      "externalId": "legacy-001",
+      "fullName": "Maria de Teste",
+      "cpf": "52998224725",
+      "rg": "1234567",
+      "birthDate": "1990-05-10",
+      "email": "maria@example.com",
+      "mobile": "11999999999",
+      "postalCode": "01001000",
+      "city": "São Paulo",
+      "profession": "Advogada",
+      "occupation": "Autônoma",
+      "gestacoes": [
+        {
+          "lastMenstrualPeriod": "2026-01-10",
+          "probableDeliveryDate": "2026-10-17",
+          "observation": "Dados sintéticos de migração"
+        }
+      ]
+    }
+  ]
+}

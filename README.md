@@ -573,6 +573,8 @@ A próxima implementação mantenível vive em [`apps/web/`](apps/web). Ela usa 
 
 O aplicativo Next é servido em `http://localhost:3000`. O backend legado continua disponível em `http://localhost:8080` até o rewrite completar a migração funcional e os dados serem migrados. Não use o banco de desenvolvimento H2 ou os usuários padrão para dado real.
 
+Detalhes operacionais e de implantação estão em [`docs/NEXT_REWRITE_OPERATIONS.md`](docs/NEXT_REWRITE_OPERATIONS.md).
+
 ### Como regenerar
 
 Pré-requisitos: JDK 21-25, Node.js 24 LTS, npm, Maven wrapper versionado e Git. JHipster 9.4.0 é executado pela versão isolada definida no script, sem depender de uma instalação global.

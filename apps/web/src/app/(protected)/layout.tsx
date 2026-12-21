@@ -18,6 +18,11 @@ export default async function ProtectedLayout({ children }: { children: React.Re
             <Link href="/gestantes" className="text-slate-700 hover:text-slate-950">
               Gestantes
             </Link>
+            {session.role === "ROLE_ADMIN" ? (
+              <Link href="/configuracao" className="text-slate-700 hover:text-slate-950">
+                Configuração
+              </Link>
+            ) : null}
             <span>{session.name}</span>
             <LogoutButton />
           </div>

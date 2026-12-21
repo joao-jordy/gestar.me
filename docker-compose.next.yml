@@ -18,8 +18,10 @@ services:
   web:
     build:
       context: ./apps/web
+    command: ['sh', '-c', 'node scripts/migrate.mjs && node server.js']
     environment:
       DATABASE_URL: postgresql://gestarme:gestarme@postgres:5432/gestarme
+      DATABASE_DIRECT_URL: postgresql://gestarme:gestarme@postgres:5432/gestarme
       SESSION_SECRET: local-compose-session-secret-change-in-production
     ports:
       - '127.0.0.1:3000:3000'

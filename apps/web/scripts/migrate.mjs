@@ -3,6 +3,7 @@ import path from "node:path";
 import postgres from "postgres";
 
 const connectionString =
+  process.env.DATABASE_DIRECT_URL ??
   process.env.DATABASE_URL ??
   "postgresql://gestarme:gestarme@127.0.0.1:5432/gestarme";
 

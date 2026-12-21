@@ -1,32 +1,30 @@
 "use server";
 
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import {
+  bebês,
   avaliacoesGestacao,
   avaliacaoAntecedentes,
-  bebês,
   gestacoes,
+  gestantes,
   registrosParto,
 } from "@/lib/db/schema";
 import { bebeSchema, gestacaoSchema, registroPartoSchema } from "@/lib/validations/gestacao";
 import { assessmentSchema } from "@/lib/validation/assessment";
 import { recordAudit } from "@/lib/audit";
-
-async function requireUser() {
-  const session = await getSession();
-  if (!session) throw new Error("Não autorizado");
-  return session;
-}
+import { requireClinicalWrite } from "@/lib/auth/authorization";
 
 function dateValue(value: string | undefined) {
   return value ? new Date(`${value}T12:00:00.000Z`) : null;
 }
 
 export async function createGestacao(gestanteId: number, formData: FormData) {
-  const session = await requireUser();
+  const session = await requireClinicalWrite();
+  const [gestante] = await db.select({ id: gestantes.id }).from(gestantes).where(eq(gestantes.id, gestanteId)).limit(1);
+  if (!gestante) throw new Error("Gestante não encontrada");
   const input = gestacaoSchema.parse({
     lastMenstrualPeriod: String(formData.get("lastMenstrualPeriod") ?? ""),
     probableDeliveryDate: String(formData.get("probableDeliveryDate") ?? ""),
@@ -46,7 +44,7 @@ export async function createGestacao(gestanteId: number, formData: FormData) {
 }
 
 export async function createBebe(gestacaoId: number, formData: FormData) {
-  const session = await requireUser();
+  const session = await requireClinicalWrite();
   const numberValue = (name: string) => {
     const value = String(formData.get(name) ?? "").trim();
     return value || undefined;
@@ -82,7 +80,7 @@ export async function createBebe(gestacaoId: number, formData: FormData) {
 }
 
 export async function createRegistroParto(gestacaoId: number, formData: FormData) {
-  const session = await requireUser();
+  const session = await requireClinicalWrite();
   const numberValue = (name: string) => {
     const value = String(formData.get(name) ?? "").trim();
     return value || undefined;
@@ -101,6 +99,14 @@ export async function createRegistroParto(gestacaoId: number, formData: FormData
     pediatricianName: String(formData.get("pediatricianName") ?? ""),
     observation: String(formData.get("observation") ?? ""),
   });
+  const [babyInGestacao] = await db
+    .select({ id: bebês.id, gestacaoId: bebês.gestacaoId })
+    .from(bebês)
+    .where(eq(bebês.id, input.bebeId))
+    .limit(1);
+  if (!babyInGestacao || babyInGestacao.gestacaoId !== gestacaoId) {
+    throw new Error("O bebê não pertence a esta gestação");
+  }
   const [created] = await db.insert(registrosParto).values({
     gestacaoId,
     bebeId: input.bebeId,
@@ -122,7 +128,7 @@ export async function createRegistroParto(gestacaoId: number, formData: FormData
 }
 
 export async function createAssessment(gestacaoId: number, formData: FormData) {
-  const session = await requireUser();
+  const session = await requireClinicalWrite();
   const input = assessmentSchema.parse({
     assessmentDate: String(formData.get("assessmentDate") ?? ""),
     notes: String(formData.get("notes") ?? ""),

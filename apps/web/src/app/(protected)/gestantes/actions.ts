@@ -3,11 +3,11 @@
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { gestantes } from "@/lib/db/schema";
 import { gestanteSchema } from "@/lib/validations/gestante";
 import { recordAudit } from "@/lib/audit";
+import { requireAdmin, requireGestanteWrite } from "@/lib/auth/authorization";
 
 function formValue(formData: FormData, name: string) {
   return String(formData.get(name) ?? "");
@@ -63,14 +63,8 @@ function values(input: ReturnType<typeof gestanteSchema.parse>) {
   };
 }
 
-async function requireUser() {
-  const session = await getSession();
-  if (!session) throw new Error("Não autorizado");
-  return session;
-}
-
 export async function createGestante(formData: FormData) {
-  const session = await requireUser();
+  const session = await requireGestanteWrite();
   const input = parseGestante(formData);
   const [created] = await db.insert(gestantes).values(values(input)).returning({ id: gestantes.id });
   await recordAudit(session, "CREATE", "GESTANTE", created.id);
@@ -79,7 +73,7 @@ export async function createGestante(formData: FormData) {
 }
 
 export async function updateGestante(id: number, formData: FormData) {
-  const session = await requireUser();
+  const session = await requireGestanteWrite();
   const input = parseGestante(formData);
   await db
     .update(gestantes)
@@ -91,8 +85,7 @@ export async function updateGestante(id: number, formData: FormData) {
 }
 
 export async function deleteGestante(id: number) {
-  const session = await requireUser();
-  if (session.role !== "ROLE_ADMIN") throw new Error("Permissão insuficiente");
+  const session = await requireAdmin();
   await db.delete(gestantes).where(eq(gestantes.id, id));
   await recordAudit(session, "DELETE", "GESTANTE", id);
   revalidatePath("/gestantes");

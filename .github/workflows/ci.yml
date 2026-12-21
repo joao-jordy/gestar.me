@@ -73,3 +73,5 @@ jobs:
           DATABASE_URL: postgresql://gestarme:gestarme@127.0.0.1:5432/gestarme
           SESSION_SECRET: ci-only-session-secret-not-for-production
         run: npm run test && npm run lint && npm run build
+      - name: Build Next.js container image
+        run: docker build -t gestarme-next:ci .

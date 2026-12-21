@@ -1,4 +1,4 @@
-import { index, integer, pgTable, serial, text, timestamp, varchar, bigint } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, serial, text, timestamp, varchar, bigint, boolean } from "drizzle-orm/pg-core";
 
 export const users = pgTable("usuarios", {
   id: serial("id").primaryKey(),
@@ -6,9 +6,26 @@ export const users = pgTable("usuarios", {
   email: varchar("email", { length: 254 }).notNull().unique(),
   passwordHash: varchar("password_hash", { length: 100 }).notNull(),
   role: varchar("role", { length: 30 }).notNull().default("ROLE_USER"),
+  active: boolean("ativo").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const catalogs = pgTable(
+  "catalogos",
+  {
+    id: serial("id").primaryKey(),
+    kind: varchar("tipo", { length: 80 }).notNull(),
+    name: varchar("nome", { length: 120 }).notNull(),
+    code: varchar("codigo", { length: 30 }),
+    description: text("descricao"),
+    active: boolean("ativo").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("catalogos_kind_name_idx").on(table.kind, table.name),
+  ],
+);
 
 export const gestantes = pgTable(
   "gestantes",

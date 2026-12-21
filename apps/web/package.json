@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "db:migrate": "node scripts/migrate.mjs",
-    "db:seed": "node scripts/seed.mjs"
+    "db:seed": "node scripts/seed.mjs",
+    "db:import": "node scripts/import-legacy.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

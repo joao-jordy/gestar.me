@@ -5,7 +5,7 @@ export type SessionUser = {
   id: number;
   name: string;
   email: string;
-  role: "ROLE_ADMIN" | "ROLE_USER";
+  role: "ROLE_ADMIN" | "ROLE_USER" | "ROLE_SECRETARIA" | "ROLE_ESPECIALISTA" | "ROLE_GESTOR";
 };
 
 const COOKIE_NAME = "gestarme_session";
