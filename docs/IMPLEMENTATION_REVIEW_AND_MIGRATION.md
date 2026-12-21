@@ -8,7 +8,7 @@
 
 ## Executive assessment
 
-This repository is a JHipster blueprint and customization overlay, not a complete, buildable application. The checked-in files describe a JHipster 6.9.1 monolith and preserve its domain model, selected Angular screens, translations, catalog CSVs, and generation/deployment scripts. The generated Java application, Angular workspace, Maven wrapper, dependency manifests, and test suites are absent. Therefore this is a source-level review of the blueprint and overlay; it cannot establish the behavior or security of a generated or deployed instance.
+This repository now contains a generated JHipster 9.4.0 baseline with Spring Boot 4.1.1, Angular 22.1.6, Maven, npm, Liquibase, entity source, and tests. The legacy JHipster 6.9.1 custom overlay is not yet ported and may be incompatible with the generated Angular/Spring APIs. The domain model and active implementation still require migration and server-side authorization review.
 
 The right modernization is a **well-tested modular monolith**, not a microservice rewrite. Keep the existing Java/Spring, Angular, and PostgreSQL direction unless product discovery establishes a concrete reason to replace it. First make the application reproducible and safe to change; then migrate the data model and runtime deliberately. Do not run the current generation script as a migration mechanism.
 
@@ -18,7 +18,7 @@ The right modernization is a **well-tested modular monolith**, not a microservic
 
 | ID | Priority | Finding and evidence | Consequence |
 | --- | --- | --- | --- |
-| R1 | Blocker | The tracked tree has no generated `src/`, `pom.xml`, `mvnw`, `package.json`, Angular workspace, or tests. `.yo-rc.json` records JHipster 6.9.1 (`.yo-rc.json:6`); the README also documents that this is a blueprint. | A clean checkout cannot build or run the application, and runtime/API claims cannot be independently verified. Generated output can drift from the JDL and overlay. |
+| R1 | Addressed for baseline | The repository now tracks generated `src/`, `pom.xml`, `mvnw`, `package.json`, Angular workspace, and tests. JHipster 9.4.0 is recorded in `.yo-rc.json` and `application.jdl`; legacy custom screens are not yet migrated. | A clean checkout is now buildable, but legacy overlay behavior and role/clinical controls still require integration and verification. |
 | R2 | Critical | `update-project.sh` deletes generated folders, commits and pushes changes to `master`, then runs `git reset --hard` and `git clean -fd` (`update-project.sh:13-41`). It has no fail-fast guard and invokes an unpinned global `jhipster`. | A routine regeneration can destroy uncommitted work, publish changes unexpectedly, target the wrong branch, and leave a partially generated workspace after errors. |
 | R3 | Critical if reused | `.yo-rc.json:24` contains a committed JWT signing key. The home-page overlay advertises `admin/admin` and `user/user` (`custom/src/main/webapp/app/home/home.component.html:23-25`), and the translations repeat the default-account text. | Treat the key as compromised for any environment that used it. Default credentials must not be enabled or advertised in production. The generated backend is absent, so actual production use is unknown. |
 | R4 | High | The JDL has contradictory and restrictive relationships: `Gestante`–`Gestacao` and `Gestante`–`Bebe` are one-to-one, `Gestacao`–`Bebe` is both one-to-one and many-to-many, and `AvaliacaoDaGestacao`–`Gestacao` is one-to-one (`jhipster-jdl.jh:208-222`, `225-231`). Birth records also use one-to-one links to reusable hospitals, doulas, and clinicians. | Repeat pregnancies, multiple assessments, multiple newborns, and reuse of care providers/venues are not represented consistently. Existing data needs a deliberate backfill before cardinalities change. |
@@ -41,9 +41,9 @@ As of the review date, a current compatible direction is:
 | Concern | Target / rule |
 | --- | --- |
 | Architecture | Java/Spring modular monolith with a versioned REST API; PostgreSQL as the only production database |
-| Generator baseline | JHipster 9.5.0 as a **pinned scaffolding tool**, not a runtime dependency. Its 2026-12-04 release is described upstream as the last planned JHipster 9 release; confirm its maintenance status before adopting it as a long-lived generator. Commit generated application source so builds do not depend on implicit regeneration. |
-| Backend | Spring Boot 4.2.x; Java 25 LTS after proving the chosen JHipster templates, build plugins, and runtime support it |
-| Frontend | Angular 22.x, with TypeScript selected from Angular's compatibility table; use a supported Node LTS. JHipster 9.5's generated dependency baseline reports Angular 22.3 and Node 24.23.0. Pin the version actually used in CI and local development. |
+| Generator baseline | JHipster 9.4.0 is the proven baseline in this repository. JHipster 9.5.0 was tested but the entity-import phase emitted unresolved Angular translation needles. It is not pinned until that compatibility issue is resolved. |
+| Backend | Spring Boot 4.1.1; Java 25 LTS validation passed in the migration environment, while JHipster generated JDK 21 baseline compatibility is retained |
+| Frontend | Angular 22.1.6; use Node 24.21.0 or the exact generated minor pinned in CI and local development |
 | Data | PostgreSQL 18.x, on the latest supported minor at implementation time |
 | Build | Maven wrapper and npm lockfile committed; exact JHipster CLI version pinned for generation |
 | Deployment | One documented, reproducible deployment path with external secrets, managed PostgreSQL, health checks, tested backups, and no credentials in source |

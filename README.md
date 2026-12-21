@@ -6,14 +6,14 @@ Registro longitudinal da gestação, do parto e do recém-nascido para equipes d
 
 O Gestar.me organiza, em um único prontuário operacional, quem é a gestante, como a gestação foi acompanhada, como o parto aconteceu e como o bebê nasceu. Não é um sistema de diagnóstico, não sugere conduta e não substitui o julgamento clínico.
 
-| | |
-| --- | --- |
-| Produto | Aplicação web para cadastro e acompanhamento perinatal |
-| Público | Secretária, especialista, gestora e administração técnica |
-| Idioma nativo | Português do Brasil (`pt-br`), com `en` e `es` previstos no gerador |
+|                  |                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------- |
+| Produto          | Aplicação web para cadastro e acompanhamento perinatal                          |
+| Público          | Secretária, especialista, gestora e administração técnica                       |
+| Idioma nativo    | Português do Brasil (`pt-br`), com `en` e `es` previstos no gerador             |
 | Este repositório | Modelo de domínio, vocabulário clínico, telas customizadas e scripts de geração |
-| Gerador | [JHipster 6.9.1](https://www.jhipster.tech/getting-started/) — monólito |
-| Pacote | `io.entrerios.gestarme` |
+| Gerador          | [JHipster 9.4.0](https://www.jhipster.tech/getting-started/) — monólito         |
+| Pacote           | `io.entrerios.gestarme`                                                         |
 
 **Como ler este documento**
 
@@ -48,11 +48,11 @@ Operators store personal and health data. Use in production is the operator's re
 
 Intended actors, from [`docs/use-case-gestarme.txt`](docs/use-case-gestarme.txt):
 
-| Actor | Intended work |
-| --- | --- |
-| Secretária | Register, update and look up a gestante |
+| Actor        | Intended work                                                                  |
+| ------------ | ------------------------------------------------------------------------------ |
+| Secretária   | Register, update and look up a gestante                                        |
 | Especialista | Look up a gestante, open a pregnancy, assess it, record the birth and the baby |
-| Gestor | Create and update application users |
+| Gestor       | Create and update application users                                            |
 
 The current navigation overlay is stricter than that diagram. Any authenticated user can open **Registros → Gestante**. Avaliação da gestação, gestação, bebê, registro de parto, every catalog and the administration menu are limited to `ROLE_ADMIN`. Secretária, Especialista and Gestor are use-case names, not separate Spring Security roles in this customization. JHipster's built-in roles are `ROLE_USER` and `ROLE_ADMIN`.
 
@@ -69,7 +69,7 @@ In-app help points to the FAQ at `https://www.gestar.me/faq/` and to `suporte@ge
 
 ### Technical
 
-This checkout is the blueprint, not a runnable application. Generated `src/` and `webpack/` are not published. The sources of truth are [`jhipster-jdl.jh`](jhipster-jdl.jh), [`.yo-rc.json`](.yo-rc.json) and the [`custom/`](custom) overlay. [`update-project.sh`](update-project.sh) regenerates the monolith, then copies `custom/*` on top and rewires Liquibase so the real CSV catalogs load.
+This checkout contains a generated JHipster 9.4.0 application under `src/`, plus Maven/npm manifests and the [`custom/`](custom) overlay. The sources of truth are [`application.jdl`](application.jdl), [`jhipster-jdl.jh`](jhipster-jdl.jh), [`.yo-rc.json`](.yo-rc.json), and the overlay. [`update-project.sh`](update-project.sh) performs isolated application/entity generation and never mutates or publishes the working tree.
 
 Confirmed generator options: monolith, Maven, Angular, npm, Sass, theme Pulse dark, JWT, Ehcache plus Hibernate second-level cache, H2 in memory for development, PostgreSQL in production, i18n on, native language `pt-br`, no websocket, no search engine, no message broker, no service discovery, no Swagger codegen, no extra test frameworks selected. Server port `8080`.
 
@@ -129,14 +129,14 @@ Dizer o limite evita vender um sistema que o código não contém.
 
 ### Quem se beneficia
 
-| Quem | O que ganha | O que o sistema não faz por essa pessoa |
-| --- | --- | --- |
-| Secretária ou recepção | Cadastro único, com CPF, contato e endereço, em vez de ficha solta | Não conduz a avaliação clínica |
-| Obstetra, pediatra e demais especialistas | Gestação, avaliação, parto e bebê no mesmo fio | Não recebe alerta clínico automático |
-| Doula | Pode ser vinculada ao registro de parto | Não tem fluxo próprio além do cadastro de doula e do vínculo no parto |
-| Gestão da equipe | Usuários, hospitais, médicos, planos e vocabulário padronizado | Não recebe dashboard pronto |
-| Gestante | Um registro mais completo e menos repetido | Não acessa o sistema; é a pessoa do cadastro, não uma usuária |
-| Administração técnica | Métricas, saúde da aplicação, logs, auditoria de segurança e documentação da API | Não substitui governança de dados de saúde |
+| Quem                                      | O que ganha                                                                      | O que o sistema não faz por essa pessoa                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Secretária ou recepção                    | Cadastro único, com CPF, contato e endereço, em vez de ficha solta               | Não conduz a avaliação clínica                                        |
+| Obstetra, pediatra e demais especialistas | Gestação, avaliação, parto e bebê no mesmo fio                                   | Não recebe alerta clínico automático                                  |
+| Doula                                     | Pode ser vinculada ao registro de parto                                          | Não tem fluxo próprio além do cadastro de doula e do vínculo no parto |
+| Gestão da equipe                          | Usuários, hospitais, médicos, planos e vocabulário padronizado                   | Não recebe dashboard pronto                                           |
+| Gestante                                  | Um registro mais completo e menos repetido                                       | Não acessa o sistema; é a pessoa do cadastro, não uma usuária         |
+| Administração técnica                     | Métricas, saúde da aplicação, logs, auditoria de segurança e documentação da API | Não substitui governança de dados de saúde                            |
 
 Os atores de negócio estão no diagrama de casos de uso: [docs/use-case-gestarme.svg](docs/use-case-gestarme.svg) e [docs/use-case-gestarme.txt](docs/use-case-gestarme.txt).
 
@@ -211,12 +211,12 @@ Contas e segredo de desenvolvimento não servem para produção. Veja [Seguranç
 
 O desenho de produto e a navegação customizada não dizem a mesma coisa. Quem for treinar a equipe deve usar a coluna da direita.
 
-| Ator no caso de uso | Trabalho pretendido | O que a navegação customizada faz hoje |
-| --- | --- | --- |
-| Secretária | Cadastrar, alterar e consultar gestante | Qualquer pessoa autenticada vê **Registros → Gestante** |
-| Especialista | Consultar gestante, registrar gestação, avaliar, registrar parto e bebê | Gestação, avaliação, bebê e parto só aparecem para `ROLE_ADMIN` |
-| Gestor | Cadastrar e alterar usuário | Gestão de usuários está em **Administração**, também só para `ROLE_ADMIN` |
-| Admin técnico | Métricas, saúde, configuração, logs, auditoria, API | Menu **Administração**, `ROLE_ADMIN` |
+| Ator no caso de uso | Trabalho pretendido                                                     | O que a navegação customizada faz hoje                                    |
+| ------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Secretária          | Cadastrar, alterar e consultar gestante                                 | Qualquer pessoa autenticada vê **Registros → Gestante**                   |
+| Especialista        | Consultar gestante, registrar gestação, avaliar, registrar parto e bebê | Gestação, avaliação, bebê e parto só aparecem para `ROLE_ADMIN`           |
+| Gestor              | Cadastrar e alterar usuário                                             | Gestão de usuários está em **Administração**, também só para `ROLE_ADMIN` |
+| Admin técnico       | Métricas, saúde, configuração, logs, auditoria, API                     | Menu **Administração**, `ROLE_ADMIN`                                      |
 
 Fonte do desenho: [funcionalidades-do-menu.txt](funcionalidades-do-menu.txt) e [docs/use-case-gestarme.txt](docs/use-case-gestarme.txt). Fonte da navegação: [`custom/src/main/webapp/app/layouts/navbar/navbar.component.html`](custom/src/main/webapp/app/layouts/navbar/navbar.component.html).
 
@@ -261,29 +261,29 @@ A ficha customizada está em [`custom/src/main/webapp/app/entities/gestante/`](c
 
 A lista pagina os cadastros. De cada linha dá para abrir, editar ou excluir. A exclusão pede confirmação: "Tem certeza de que deseja excluir o cadastro de Gestante …?".
 
-| Campo | Obrigatório | Regra na tela e no modelo |
-| --- | --- | --- |
-| Data de cadastro | Não | Data e hora |
-| Nome completo | Sim | 3 a 80 caracteres |
-| CPF | Sim | 11 caracteres. Não há, no modelo, validação de dígito verificador |
-| RG | Sim | 3 a 15 caracteres |
-| Data de nascimento | Sim | Data e hora |
-| E-mail | Sim | 5 a 40 caracteres, no formato de e-mail |
-| Celular | Sim | 11 caracteres |
-| Telefone fixo | Não | 10 caracteres, se preenchido |
-| Logradouro | Não | Até 25 caracteres |
-| Número | Não | 1 a 10 caracteres, se preenchido |
-| Complemento | Não | 3 a 25 caracteres, se preenchido |
-| Bairro | Não | 3 a 50 caracteres, se preenchido |
-| CEP | Sim | 8 caracteres |
-| Cidade | Sim | 3 a 50 caracteres |
-| Profissão | Sim | Lista. Semente em [`profissao.csv`](custom/src/main/resources/config/liquibase/data/profissao.csv) |
-| Ocupação | Sim | Lista. Semente em [`ocupacao.csv`](custom/src/main/resources/config/liquibase/data/ocupacao.csv) |
-| Nível de escolaridade | Não | Fundamental a doutorado |
-| Estado civil | Não | Solteira, casada, união estável, divorciada, viúva |
-| Tipo sanguíneo | Não | A, B, AB e O, com Rh |
-| UF | Não | Unidade federativa |
-| Plano de saúde | Não | Lista editável |
+| Campo                 | Obrigatório | Regra na tela e no modelo                                                                          |
+| --------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| Data de cadastro      | Não         | Data e hora                                                                                        |
+| Nome completo         | Sim         | 3 a 80 caracteres                                                                                  |
+| CPF                   | Sim         | 11 caracteres. Não há, no modelo, validação de dígito verificador                                  |
+| RG                    | Sim         | 3 a 15 caracteres                                                                                  |
+| Data de nascimento    | Sim         | Data e hora                                                                                        |
+| E-mail                | Sim         | 5 a 40 caracteres, no formato de e-mail                                                            |
+| Celular               | Sim         | 11 caracteres                                                                                      |
+| Telefone fixo         | Não         | 10 caracteres, se preenchido                                                                       |
+| Logradouro            | Não         | Até 25 caracteres                                                                                  |
+| Número                | Não         | 1 a 10 caracteres, se preenchido                                                                   |
+| Complemento           | Não         | 3 a 25 caracteres, se preenchido                                                                   |
+| Bairro                | Não         | 3 a 50 caracteres, se preenchido                                                                   |
+| CEP                   | Sim         | 8 caracteres                                                                                       |
+| Cidade                | Sim         | 3 a 50 caracteres                                                                                  |
+| Profissão             | Sim         | Lista. Semente em [`profissao.csv`](custom/src/main/resources/config/liquibase/data/profissao.csv) |
+| Ocupação              | Sim         | Lista. Semente em [`ocupacao.csv`](custom/src/main/resources/config/liquibase/data/ocupacao.csv)   |
+| Nível de escolaridade | Não         | Fundamental a doutorado                                                                            |
+| Estado civil          | Não         | Solteira, casada, união estável, divorciada, viúva                                                 |
+| Tipo sanguíneo        | Não         | A, B, AB e O, com Rh                                                                               |
+| UF                    | Não         | Unidade federativa                                                                                 |
+| Plano de saúde        | Não         | Lista editável                                                                                     |
 
 WhatsApp e Instagram constam do arquivo de tradução, mas estão comentados no modelo e não fazem parte do cadastro ativo.
 
@@ -293,13 +293,13 @@ Antes do primeiro cadastro real, confira se profissão e ocupação necessárias
 
 Caminho pretendido: **Registros → Gestação**. Hoje, só administrador vê o item.
 
-| Campo | Uso |
-| --- | --- |
-| Data da última menstruação | Marco para a idade gestacional |
-| Data de parto provável | Estimativa clínica |
+| Campo                       | Uso                                                      |
+| --------------------------- | -------------------------------------------------------- |
+| Data da última menstruação  | Marco para a idade gestacional                           |
+| Data de parto provável      | Estimativa clínica                                       |
 | Data de parto por ultrassom | Estimativa de imagem, guardada separada da data provável |
-| Observação | Texto livre |
-| Gestante | Obrigatória. A gestação não existe solta |
+| Observação                  | Texto livre                                              |
+| Gestante                    | Obrigatória. A gestação não existe solta                 |
 
 Cada gestação aponta uma gestante, e o JDL declara essa ligação como um-para-um. A pessoa não recebe uma segunda ficha de gestação: o banco gerado aceita no máximo uma. Não há campo de número da gestação nem de paridade. Gemelaridade aparece apenas como antecedente familiar ("Ocorrência de Gravidez Gemelear"), não como estrutura da gestação atual.
 
@@ -311,10 +311,10 @@ A avaliação tem a data e um conjunto de antecedentes de saúde. Cada anteceden
 
 Graus entregues na semente:
 
-| Grau | Quem inclui |
-| --- | --- |
-| 1º grau | Pai, mãe e filhos |
-| 2º grau | Irmãos, avós e netos |
+| Grau    | Quem inclui                         |
+| ------- | ----------------------------------- |
+| 1º grau | Pai, mãe e filhos                   |
+| 2º grau | Irmãos, avós e netos                |
 | 3º grau | Tios, sobrinhos, bisavós e bisnetos |
 
 Antecedentes semeados, repetidos por grau: hipertensão arterial, diabetes tipo I, diabetes tipo II, cardiopatia, asma, bronquite asmática e ocorrência de gravidez gemelar.
@@ -325,19 +325,19 @@ A avaliação está em relação um-para-um com a gestação. Na prática do mod
 
 O bebê exige gestante e gestação. Campos:
 
-| Campo | Sentido para a equipe |
-| --- | --- |
-| Nome | Pode ser provisório |
-| Idade gestacional em semanas | Número |
-| Peso em gramas | Número |
-| Altura em centímetros | Número |
-| Sexo | Masculino ou feminino na semente |
-| Tipo sanguíneo | Opcional |
-| Apgar | Texto, não escore estruturado em dois tempos |
-| Capurro em semanas | Inteiro |
-| Intervalo de clampeamento em minutos | Número |
-| Observação | Texto livre |
-| Aspectos do recém-nascido | Vários por bebê |
+| Campo                                | Sentido para a equipe                        |
+| ------------------------------------ | -------------------------------------------- |
+| Nome                                 | Pode ser provisório                          |
+| Idade gestacional em semanas         | Número                                       |
+| Peso em gramas                       | Número                                       |
+| Altura em centímetros                | Número                                       |
+| Sexo                                 | Masculino ou feminino na semente             |
+| Tipo sanguíneo                       | Opcional                                     |
+| Apgar                                | Texto, não escore estruturado em dois tempos |
+| Capurro em semanas                   | Inteiro                                      |
+| Intervalo de clampeamento em minutos | Número                                       |
+| Observação                           | Texto livre                                  |
+| Aspectos do recém-nascido            | Vários por bebê                              |
 
 Aspectos semeados: oxigênio inalatório, VPP (ventilação com pressão positiva), manobra de ressuscitação, mamou na primeira hora, icterícia nas primeiras 48 horas, indicação de fototerapia, contato pele a pele, clampeamento tardio, clampeamento imediato e internação na UTI neonatal.
 
@@ -345,22 +345,22 @@ Aspectos semeados: oxigênio inalatório, VPP (ventilação com pressão positiv
 
 O registro de parto exige um bebê. É por esse vínculo que ele alcança a gestação e a gestante; o modelo não liga o parto diretamente às duas.
 
-| Campo ou vínculo | Obrigatório no modelo | Sentido |
-| --- | --- | --- |
-| Data do parto | Não | Quando nasceu |
-| Duração em horas | Não | Quanto durou |
-| Observação | Não | Texto livre |
-| Bebê | Sim | Quem nasceu |
-| Via desejada | Não | Cesárea ou parto normal, na semente |
-| Via realizada | Não | A mesma lista, guardada à parte |
-| Posição | Não | Litotômica, lateral, em pé, sentada em banqueta, semissentada, quatro apoios, de cócoras |
-| Local de nascimento | Não | Maternidade, hospital, residência, outros |
-| Hospital | Não | Cadastro de hospital, com endereço. A ligação é um-para-um: o mesmo hospital não entra em dois partos |
-| Doula | Não | Cadastro de doula |
-| Obstetra | Não | Um médico |
-| Pediatra | Não | Outro médico, mesma entidade |
-| Intercorrências do parto | Não | Várias |
-| Indicações de cesárea | Não | Várias. O modelo não impede marcar indicação quando a via não foi cesárea |
+| Campo ou vínculo         | Obrigatório no modelo | Sentido                                                                                               |
+| ------------------------ | --------------------- | ----------------------------------------------------------------------------------------------------- |
+| Data do parto            | Não                   | Quando nasceu                                                                                         |
+| Duração em horas         | Não                   | Quanto durou                                                                                          |
+| Observação               | Não                   | Texto livre                                                                                           |
+| Bebê                     | Sim                   | Quem nasceu                                                                                           |
+| Via desejada             | Não                   | Cesárea ou parto normal, na semente                                                                   |
+| Via realizada            | Não                   | A mesma lista, guardada à parte                                                                       |
+| Posição                  | Não                   | Litotômica, lateral, em pé, sentada em banqueta, semissentada, quatro apoios, de cócoras              |
+| Local de nascimento      | Não                   | Maternidade, hospital, residência, outros                                                             |
+| Hospital                 | Não                   | Cadastro de hospital, com endereço. A ligação é um-para-um: o mesmo hospital não entra em dois partos |
+| Doula                    | Não                   | Cadastro de doula                                                                                     |
+| Obstetra                 | Não                   | Um médico                                                                                             |
+| Pediatra                 | Não                   | Outro médico, mesma entidade                                                                          |
+| Intercorrências do parto | Não                   | Várias                                                                                                |
+| Indicações de cesárea    | Não                   | Várias. O modelo não impede marcar indicação quando a via não foi cesárea                             |
 
 Intercorrências semeadas: com indução, início espontâneo, bolsa rota espontânea, bolsa rompida artificialmente, episiotomia, laceração de grau I a IV e versão cefálica externa.
 
@@ -392,10 +392,10 @@ Algumas descrições da semente estão inconsistentes ou com grafia a revisar �
 
 ### Suporte no produto
 
-| Canal | Onde aparece |
-| --- | --- |
-| FAQ | `https://www.gestar.me/faq/`, cartão da página inicial |
-| E-mail | `suporte@gestar.me` |
+| Canal  | Onde aparece                                                                                                                                               |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FAQ    | `https://www.gestar.me/faq/`, cartão da página inicial                                                                                                     |
+| E-mail | `suporte@gestar.me`                                                                                                                                        |
 | Idioma | Português do Brasil na interface customizada. Inglês tem arquivo global customizado. Espanhol está previsto no gerador, sem pasta de tradução em `custom/` |
 
 ---
@@ -406,53 +406,53 @@ Algumas descrições da semente estão inconsistentes ou com grafia a revisar �
 
 Clonar o repositório não produz uma aplicação que sobe. O que está versionado é o projeto JHipster antes da geração completa, mais o que a equipe decidiu preservar por cima do código gerado.
 
-| Peça | Papel |
-| --- | --- |
-| [`.yo-rc.json`](.yo-rc.json) | Opções do gerador. É a memória do `jhipster` |
-| [`jhipster-jdl.jh`](jhipster-jdl.jh) | Entidades, campos, validações e relacionamentos |
-| [`custom/`](custom) | Overlay copiado sobre o código gerado: navegação, home, i18n, ficha da gestante, logotipo e CSV de referência |
-| [`setup-default-data.sh`](setup-default-data.sh) | Troca, nos changelogs, a carga fake pela carga real e inclui o contexto `prod` |
-| [`update-project.sh`](update-project.sh) | Regenera e reaplica o overlay. Destrutivo |
-| [`deploy-project.sh`](deploy-project.sh) | Empacota com perfil `prod` e envia o JAR ao Heroku |
-| [`configure-deploy.sh`](configure-deploy.sh) | Atalho para `jhipster heroku` |
-| [`docs/`](docs) | Caso de uso |
-| [`funcionalidades-do-menu.txt`](funcionalidades-do-menu.txt) | Desenho do menu, não a implementação |
+| Peça                                                         | Papel                                                                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| [`.yo-rc.json`](.yo-rc.json)                                 | Opções do gerador. É a memória do `jhipster`                                                                  |
+| [`jhipster-jdl.jh`](jhipster-jdl.jh)                         | Entidades, campos, validações e relacionamentos                                                               |
+| [`custom/`](custom)                                          | Overlay copiado sobre o código gerado: navegação, home, i18n, ficha da gestante, logotipo e CSV de referência |
+| [`setup-default-data.sh`](setup-default-data.sh)             | Troca, nos changelogs, a carga fake pela carga real e inclui o contexto `prod`                                |
+| [`update-project.sh`](update-project.sh)                     | Regenera e reaplica o overlay. Destrutivo                                                                     |
+| [`deploy-project.sh`](deploy-project.sh)                     | Empacota com perfil `prod` e envia o JAR ao Heroku                                                            |
+| [`configure-deploy.sh`](configure-deploy.sh)                 | Atalho para `jhipster heroku`                                                                                 |
+| [`docs/`](docs)                                              | Caso de uso                                                                                                   |
+| [`funcionalidades-do-menu.txt`](funcionalidades-do-menu.txt) | Desenho do menu, não a implementação                                                                          |
 
-O [`.gitignore`](.gitignore) ignora `target/`, `node_modules/` e artefatos de IDE. Não ignora `src/`. O código gerado simplesmente não está neste branch: [`update-project.sh`](update-project.sh) apaga `src/` e `webpack/` antes de gerar de novo.
+O [`.gitignore`](.gitignore) ignora `target/`, `node_modules/`, `.build/` e artefatos de IDE. O código gerado está versionado neste branch; [`update-project.sh`](update-project.sh) gera uma cópia isolada e não sobrescreve nem publica o diretório atual.
 
 ### Stack confirmada no gerador
 
-Tudo abaixo está em [`.yo-rc.json`](.yo-rc.json). Versões de Spring Boot, Angular e Java são as que o JHipster 6.9.1 fixa na geração; este repositório não as republica.
+Tudo abaixo está em [`.yo-rc.json`](.yo-rc.json) e em [`application.jdl`](application.jdl). O baseline atualmente gerado usa JHipster 9.4.0, Spring Boot 4.1.1, Angular 22.1.6 e Java 21 como compilação.
 
-| Opção | Valor |
-| --- | --- |
-| `jhipsterVersion` | 6.9.1 |
-| `applicationType` | `monolith` |
-| `baseName` | `gestarme` |
-| `packageName` | `io.entrerios.gestarme` |
-| `serverPort` | 8080 |
-| `authenticationType` | `jwt` |
-| `cacheProvider` | `ehcache` |
-| `enableHibernateCache` | `true` |
-| `databaseType` | `sql` |
-| `devDatabaseType` | `h2Memory` |
-| `prodDatabaseType` | `postgresql` |
-| `buildTool` | `maven` |
-| `clientFramework` | `angularX` |
-| `clientPackageManager` | `npm` |
-| `useSass` | `true` |
-| `clientTheme` | `pulse` |
-| `clientThemeVariant` | `dark` |
-| `enableTranslation` | `true` |
-| `nativeLanguage` | `pt-br` |
-| `languages` | `pt-br`, `en`, `es` |
-| `websocket` | desligado |
-| `searchEngine` | desligado |
-| `messageBroker` | desligado |
-| `serviceDiscoveryType` | desligado |
-| `enableSwaggerCodegen` | `false` |
-| `testFrameworks` | nenhum selecionado |
-| `blueprints` | nenhum |
+| Opção                  | Valor                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `jhipsterVersion`      | 9.4.0                                                                          |
+| `applicationType`      | `monolith`                                                                     |
+| `baseName`             | `gestarme`                                                                     |
+| `packageName`          | `io.entrerios.gestarme`                                                        |
+| `serverPort`           | 8080                                                                           |
+| `authenticationType`   | `jwt`                                                                          |
+| `cacheProvider`        | `no`                                                                           |
+| `enableHibernateCache` | `false`                                                                        |
+| `databaseType`         | `sql`                                                                          |
+| `devDatabaseType`      | `h2Memory`                                                                     |
+| `prodDatabaseType`     | `postgresql`                                                                   |
+| `buildTool`            | `maven`                                                                        |
+| `clientFramework`      | `angular`                                                                      |
+| `clientPackageManager` | `npm`                                                                          |
+| `useSass`              | `true`                                                                         |
+| `clientTheme`          | `pulse`                                                                        |
+| `clientThemeVariant`   | `dark`                                                                         |
+| `enableTranslation`    | `true`                                                                         |
+| `nativeLanguage`       | `pt-br`                                                                        |
+| `languages`            | `pt-br`, `en`, `es`                                                            |
+| `websocket`            | desligado                                                                      |
+| `searchEngine`         | desligado                                                                      |
+| `messageBroker`        | desligado                                                                      |
+| `serviceDiscoveryType` | desligado                                                                      |
+| `enableSwaggerCodegen` | `false`                                                                        |
+| `testFrameworks`       | Vitest/Cypress dependente do perfil gerado; Cypress não é executado na geração |
+| `blueprints`           | nenhum                                                                         |
 
 Arquitetura resultante, no desenho padrão desse gerador: API REST em Spring, persistência JPA com Liquibase, segunda via de cache Hibernate em Ehcache, cliente Angular servido pelo próprio monólito, autenticação JWT stateless. Desenvolvimento sobe com H2 em memória. Produção espera PostgreSQL.
 
@@ -498,13 +498,13 @@ A cardinalidade do diagrama segue o JDL, não o desejo clínico. Onde o JDL diz 
 
 Entidades de registro:
 
-| Entidade | Campos próprios | Liga-se a |
-| --- | --- | --- |
-| `Gestante` | Cadastro, contato, endereço | Profissão e ocupação obrigatórias; escolaridade, plano, tipo sanguíneo, estado civil, UF |
-| `Gestacao` | DUM, DPP, DPP de ultrassom, observação | Gestante obrigatória, em um-para-um. Também muitos-para-muitos com bebê |
-| `AvaliacaoDaGestacao` | Data | Um-para-um com gestação; muitos-para-muitos com antecedente |
-| `Bebe` | Nome, IG, peso, altura, Apgar, Capurro, clampeamento, observação | Gestante e gestação obrigatórias; sexo, tipo sanguíneo, aspectos |
-| `RegistroDeParto` | Data, duração, observação | Bebê obrigatório; vias, posição, local, hospital, doula, obstetra, pediatra, intercorrências, indicações |
+| Entidade              | Campos próprios                                                  | Liga-se a                                                                                                |
+| --------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `Gestante`            | Cadastro, contato, endereço                                      | Profissão e ocupação obrigatórias; escolaridade, plano, tipo sanguíneo, estado civil, UF                 |
+| `Gestacao`            | DUM, DPP, DPP de ultrassom, observação                           | Gestante obrigatória, em um-para-um. Também muitos-para-muitos com bebê                                  |
+| `AvaliacaoDaGestacao` | Data                                                             | Um-para-um com gestação; muitos-para-muitos com antecedente                                              |
+| `Bebe`                | Nome, IG, peso, altura, Apgar, Capurro, clampeamento, observação | Gestante e gestação obrigatórias; sexo, tipo sanguíneo, aspectos                                         |
+| `RegistroDeParto`     | Data, duração, observação                                        | Bebê obrigatório; vias, posição, local, hospital, doula, obstetra, pediatra, intercorrências, indicações |
 
 Entidades de catálogo, sem fluxo clínico próprio: `Hospital`, `Doula`, `Medico`, `AntecedenteDeSaude`, `IntercorrenciaDaGestacao`, `IntercorrenciaDoParto`, `PlanoDeSaude`, `Profissao`, `EspecialidadeMedica`, `Ocupacao`, `AspectoDoRecemNascido`, `IndicacaoDeCesarea`, `GrauDeParentesco`, `ViaDeParto`, `NivelDeEscolaridade`, `Sexo`, `EstadoCivil`, `UnidadeFederativa`, `LocalDeNascimento`, `PosicaoDeParto`, `TipoSanguineo`.
 
@@ -535,7 +535,7 @@ O bloco `relationship OneToOne` do JDL inclui vínculos que, no cuidado, são mu
 
 ### API e cliente depois da geração
 
-O JHipster 6.9.1, com essas opções, gera para cada entidade um recurso REST sob `/api`, DTO com sufixo `DTO`, serviço, repositório e telas Angular de lista, detalhe, edição e exclusão. O prefixo dos componentes é `jhi`. A ficha da gestante é a única entidade com HTML e TypeScript preservados no overlay; as outras telas são as geradas, com rótulos que o gerador cria e que este repositório só traduz em parte.
+O JHipster 9.4.0, com essas opções, gera para cada entidade um recurso REST sob `/api`, serviço, repositório e telas Angular de lista, detalhe, edição e exclusão. O código gerado está versionado; customizações específicas devem ser integradas sem destruir o baseline.
 
 Traduções customizadas:
 
@@ -562,7 +562,7 @@ Há um `grau_de_parentesco.csv.bak` ao lado do CSV ativo. O script não o carreg
 
 ### Como regenerar
 
-Pré-requisitos na máquina que gera, não neste checkout: JHipster CLI 6.9.1, JDK compatível com essa versão, Node e npm compatíveis com ela, Maven (o wrapper `./mvnw` passa a existir depois da geração) e Git. Produção ainda precisa de PostgreSQL. Heroku CLI só para o deploy do script.
+Pré-requisitos: JDK 21-25, Node.js 24 LTS, npm, Maven wrapper versionado e Git. JHipster 9.4.0 é executado pela versão isolada definida no script, sem depender de uma instalação global.
 
 [`update-project.sh`](update-project.sh) não é um script de "atualizar dependência". Ele faz, nesta ordem:
 
@@ -600,7 +600,7 @@ Perfil de produção, ainda local, exige PostgreSQL e as variáveis que o JHipst
 ./mvnw package -Pprod -DskipTests
 ```
 
-`DskipTests` está no script de deploy. Os testes que existirem serão os gerados pelo JHipster; `testFrameworks` vazio significa que Gatling, Cucumber e Protractor não foram pedidos. Não trate o skip como evidência de suíte verde.
+[`deploy-project.sh`](deploy-project.sh) executa Maven com o perfil `prod` e não pula testes ou verificações. Produção ainda requer configuração externa de banco, segredo JWT e credenciais.
 
 ### Deploy
 
@@ -620,7 +620,7 @@ Antes de apontar esse deploy para dado de paciente: troque senhas padrão, troqu
 - Papéis efetivos nesta customização: autenticado e `ROLE_ADMIN`. O usuário comum alcança a gestante. O restante do prontuário e todos os catálogos estão no administrador.
 - A página inicial e [`global.json`](custom/src/main/webapp/i18n/pt-br/global.json) publicam `admin` / `admin` e `user` / `user`. Isso é conta de desenvolvimento do gerador.
 - [`.yo-rc.json`](.yo-rc.json) guarda `jwtSecretKey` do gerador. Não copie esse valor para produção. Gere outro segredo no ambiente e considere o valor commitado como comprometido para qualquer uso real, porque o repositório é público.
-- Não há busca que vaze prontuário para anônimo, porque as entidades exigem autenticação no desenho padrão do gerador. Isso não foi revalidado contra um `src/` gerado: este branch não contém os recursos Java.
+- Os recursos REST gerados exigem autenticação no desenho padrão do JHipster. Ainda assim, a navegação não substitui autorização server-side: adicione e teste papéis específicos antes de usar dado real.
 - Auditoria do JHipster cobre eventos de segurança da plataforma, não cada campo clínico alterado.
 - O overlay não adiciona criptografia de campo, mascaramento de CPF na lista nem trilha de consentimento.
 
@@ -638,7 +638,8 @@ Antes de apontar esse deploy para dado de paciente: troque senhas padrão, troqu
 
 ```text
 .
-├── .yo-rc.json                  # opções do JHipster 6.9.1
+├── .yo-rc.json                  # configuração gerada do JHipster 9.4.0
+├── application.jdl             # aplicação monólito moderna
 ├── jhipster-jdl.jh              # modelo de domínio
 ├── funcionalidades-do-menu.txt  # menu desejado
 ├── update-project.sh            # regenera, copia custom/, recarrega CSV
@@ -665,20 +666,20 @@ Antes de apontar esse deploy para dado de paciente: troque senhas padrão, troqu
 
 Estes não são palpites de roadmap. São diferenças visíveis entre o caso de uso, o JDL e a navegação.
 
-| Limite | Onde se vê |
-| --- | --- |
-| Branch do script é `master`; o padrão do repositório é `main` | [`update-project.sh`](update-project.sh) |
-| Papéis de negócio não existem como authority | Navbar versus [docs/use-case-gestarme.txt](docs/use-case-gestarme.txt) |
-| Quase todo o prontuário está em `ROLE_ADMIN` | Navbar |
-| Uma gestação por gestante; um bebê; um parto por hospital, doula e médico | Bloco `OneToOne` em [`jhipster-jdl.jh`](jhipster-jdl.jh) |
-| Avaliação única por gestação | JDL, `OneToOne` |
-| Intercorrência da gestação sem vínculo | Entidade sem `relationship` |
-| WhatsApp, Instagram e `ativo` comentados | JDL |
-| Sem dashboard, sem portal da gestante, sem exame ou prescrição | Ausência de entidade |
-| Sem suíte de teste pedida ao gerador | `.yo-rc.json`, `testFrameworks: []` |
-| Sem código gerado neste branch | Árvore do repositório |
-| Semente com descrições e grafias a revisar | CSV em `liquibase/data` |
-| Segredo JWT e senhas padrão de desenvolvimento | `.yo-rc.json` e home |
+| Limite                                                                    | Onde se vê                                                                                         |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Branch do script é `master`; o padrão do repositório é `main`             | [`update-project.sh`](update-project.sh)                                                           |
+| Papéis de negócio não existem como authority                              | Navbar versus [docs/use-case-gestarme.txt](docs/use-case-gestarme.txt)                             |
+| Quase todo o prontuário está em `ROLE_ADMIN`                              | Navbar                                                                                             |
+| Uma gestação por gestante; um bebê; um parto por hospital, doula e médico | Bloco `OneToOne` em [`jhipster-jdl.jh`](jhipster-jdl.jh)                                           |
+| Avaliação única por gestação                                              | JDL, `OneToOne`                                                                                    |
+| Intercorrência da gestação sem vínculo                                    | Entidade sem `relationship`                                                                        |
+| WhatsApp, Instagram e `ativo` comentados                                  | JDL                                                                                                |
+| Sem dashboard, sem portal da gestante, sem exame ou prescrição            | Ausência de entidade                                                                               |
+| Cobertura clínica ainda limitada                                          | Falta modelo de múltiplas gestações, evolução por consulta e vínculo de intercorrência da gestação |
+| Sem código gerado neste branch                                            | Árvore do repositório                                                                              |
+| Semente com descrições e grafias a revisar                                | CSV em `liquibase/data`                                                                            |
+| Segredo JWT e senhas padrão de desenvolvimento                            | `.yo-rc.json` e home                                                                               |
 
 O diagrama de casos de uso continua sendo a intenção de produto. A navegação e o JDL são o que a geração realmente produz hoje.
 
