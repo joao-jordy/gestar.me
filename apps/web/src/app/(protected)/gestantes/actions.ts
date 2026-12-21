@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { gestantes } from "@/lib/db/schema";
 import { gestanteSchema } from "@/lib/validations/gestante";
+import { recordAudit } from "@/lib/audit";
 
 function formValue(formData: FormData, name: string) {
   return String(formData.get(name) ?? "");
@@ -69,20 +70,22 @@ async function requireUser() {
 }
 
 export async function createGestante(formData: FormData) {
-  await requireUser();
+  const session = await requireUser();
   const input = parseGestante(formData);
-  await db.insert(gestantes).values(values(input));
+  const [created] = await db.insert(gestantes).values(values(input)).returning({ id: gestantes.id });
+  await recordAudit(session, "CREATE", "GESTANTE", created.id);
   revalidatePath("/gestantes");
   redirect("/gestantes");
 }
 
 export async function updateGestante(id: number, formData: FormData) {
-  await requireUser();
+  const session = await requireUser();
   const input = parseGestante(formData);
   await db
     .update(gestantes)
     .set({ ...values(input), updatedAt: new Date() })
     .where(eq(gestantes.id, id));
+  await recordAudit(session, "UPDATE", "GESTANTE", id);
   revalidatePath("/gestantes");
   redirect("/gestantes");
 }
@@ -91,6 +94,7 @@ export async function deleteGestante(id: number) {
   const session = await requireUser();
   if (session.role !== "ROLE_ADMIN") throw new Error("Permissão insuficiente");
   await db.delete(gestantes).where(eq(gestantes.id, id));
+  await recordAudit(session, "DELETE", "GESTANTE", id);
   revalidatePath("/gestantes");
   redirect("/gestantes");
 }
