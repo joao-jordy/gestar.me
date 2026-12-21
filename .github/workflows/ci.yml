@@ -34,3 +34,42 @@ jobs:
         run: npm ci
       - name: Run frontend verification
         run: ./scripts/test.sh frontend
+
+  next-rewrite:
+    name: Next.js rewrite
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: gestarme
+          POSTGRES_PASSWORD: gestarme
+          POSTGRES_DB: gestarme
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U gestarme -d gestarme"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.21.0"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install Next.js dependencies
+        run: npm ci
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: postgresql://gestarme:gestarme@127.0.0.1:5432/gestarme
+        run: npm run db:migrate
+      - name: Lint and build Next.js rewrite
+        env:
+          DATABASE_URL: postgresql://gestarme:gestarme@127.0.0.1:5432/gestarme
+          SESSION_SECRET: ci-only-session-secret-not-for-production
+        run: npm run lint && npm run build

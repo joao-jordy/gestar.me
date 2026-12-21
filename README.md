@@ -559,6 +559,20 @@ Assim a semente real entra em desenvolvimento e em produção, em vez do gerador
 
 Há um `grau_de_parentesco.csv.bak` ao lado do CSV ativo. O script não o carrega.
 
+### Rewrite Next.js/TypeScript
+
+A próxima implementação mantenível vive em [`apps/web/`](apps/web). Ela usa Next.js, TypeScript, PostgreSQL, Drizzle e migrations SQL versionadas.
+
+```bash
+# executar migrations e iniciar o servidor Next
+./scripts/run-next.sh
+
+# lint e build do rewrite
+./scripts/test-next.sh
+```
+
+O aplicativo Next é servido em `http://localhost:3000`. O backend legado continua disponível em `http://localhost:8080` até o rewrite completar a migração funcional e os dados serem migrados. Não use o banco de desenvolvimento H2 ou os usuários padrão para dado real.
+
 ### Como regenerar
 
 Pré-requisitos: JDK 21-25, Node.js 24 LTS, npm, Maven wrapper versionado e Git. JHipster 9.4.0 é executado pela versão isolada definida no script, sem depender de uma instalação global.
