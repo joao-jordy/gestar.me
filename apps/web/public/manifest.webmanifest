@@ -1,0 +1,17 @@
+{
+  "name": "Gestar.me",
+  "short_name": "Gestarme",
+  "description": "Registro longitudinal da gestação, parto e recém-nascido",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
