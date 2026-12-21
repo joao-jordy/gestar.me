@@ -16,7 +16,7 @@ export default defineConfig(
     },
   },
   { ignores: ['src/main/docker/'] },
-  { ignores: ['target/classes/static/', 'target/', 'src/main/webapp/swagger-ui/', 'dist/'] },
+  { ignores: ['target/classes/static/', 'target/', 'src/main/webapp/swagger-ui/', 'dist/', '.build/'] },
   eslint.configs.recommended,
   {
     files: ['**/*.{js,cjs,mjs}'],
