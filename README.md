@@ -585,7 +585,15 @@ Não há, no repositório, um `docker-compose` de produção nem um pipeline de 
 
 ### Executar em desenvolvimento
 
-Só depois da geração:
+Backend e frontend podem ser iniciados com os scripts versionados:
+
+```bash
+./scripts/run-dev.sh
+```
+
+O comando inicia o Spring Boot em `http://localhost:8080` usando o perfil `dev` e H2 em memória.
+
+Para iniciar apenas o Maven antigo/gerado:
 
 ```bash
 ./mvnw
@@ -598,6 +606,17 @@ Perfil de produção, ainda local, exige PostgreSQL e as variáveis que o JHipst
 [`deploy-project.sh`](deploy-project.sh) executa Maven com o perfil `prod` e não pula testes ou verificações. Produção ainda requer configuração externa de banco, segredo JWT e credenciais.
 
 ### Deploy
+
+### Testes
+
+O pipeline local e o CI usam os mesmos comandos:
+
+```bash
+./scripts/test.sh backend
+./scripts/test.sh frontend
+```
+
+Use `./scripts/test.sh all` para executar ambos. O backend usa JDK 21-25 e o frontend usa Node.js 24 LTS. A GitHub Actions workflow em [`.github/workflows/ci.yml`](.github/workflows/ci.yml) separa backend e frontend em jobs independentes.
 
 [`deploy-project.sh`](deploy-project.sh) executa `./mvnw --batch-mode --activate-profiles prod verify` e valida o artefato sem publicar em um provedor específico. O deploy é uma etapa separada, que deve usar um OCI artifact digestado e credenciais externas.
 
