@@ -6,6 +6,10 @@ mode="${1:-all}"
 
 case "$mode" in
   backend)
+    if [[ -x /usr/lib/jvm/java-25-openjdk-amd64/bin/java ]]; then
+      export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"
+      export PATH="$JAVA_HOME/bin:$PATH"
+    fi
     if [[ -n "${JAVA_HOME:-}" && -x "$JAVA_HOME/bin/java" ]]; then
       java_bin="$JAVA_HOME/bin/java"
     else

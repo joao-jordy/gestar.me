@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 
-if [[ -z "${JAVA_HOME:-}" && -x /usr/lib/jvm/java-25-openjdk-amd64/bin/java ]]; then
+if [[ -x /usr/lib/jvm/java-25-openjdk-amd64/bin/java ]]; then
   export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"
 fi
 
