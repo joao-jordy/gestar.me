@@ -1,4 +1,5 @@
 import { count, desc, ilike, or } from "drizzle-orm";
+import Link from "next/link";
 import { db } from "@/lib/db";
 import { gestantes } from "@/lib/db/schema";
 import { deleteGestante } from "./actions";
@@ -43,12 +44,12 @@ export default async function GestantesPage({
           <h1 className="text-2xl font-bold">Gestantes</h1>
           <p className="text-sm text-slate-600">Cadastro e consulta operacional</p>
         </div>
-        <a
+        <Link
           href="/gestantes/new"
           className="rounded-lg bg-rose-600 px-4 py-2 font-semibold text-white"
         >
           Nova gestante
-        </a>
+        </Link>
       </div>
 
       <form className="mt-6 flex gap-2" method="get">
@@ -74,14 +75,18 @@ export default async function GestantesPage({
           <tbody>
             {items.map((gestante) => (
               <tr key={gestante.id} className="border-b border-slate-100 last:border-0">
-                <td className="px-4 py-3 font-medium">{gestante.fullName}</td>
+                <td className="px-4 py-3 font-medium">
+                  <Link href={`/gestantes/${gestante.id}`} className="text-rose-700">
+                    {gestante.fullName}
+                  </Link>
+                </td>
                 <td className="px-4 py-3">{gestante.cpf}</td>
                 <td className="px-4 py-3">{gestante.mobile}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-3">
-                    <a href={`/gestantes/${gestante.id}/edit`} className="text-rose-700">
+                    <Link href={`/gestantes/${gestante.id}/edit`} className="text-rose-700">
                       Editar
-                    </a>
+                    </Link>
                     {session?.role === "ROLE_ADMIN" ? (
                       <form action={deleteGestante.bind(null, gestante.id)}>
                         <button type="submit" className="text-slate-600">Excluir</button>
@@ -105,13 +110,13 @@ export default async function GestantesPage({
       {totalPages > 1 ? (
         <div className="mt-4 flex gap-2">
           {Array.from({ length: totalPages }, (_, index) => index + 1).map((itemPage) => (
-            <a
+            <Link
               key={itemPage}
               href={`/gestantes?q=${encodeURIComponent(query)}&page=${itemPage}`}
               className={`rounded px-3 py-1 ${itemPage === page ? "bg-slate-900 text-white" : "border"}`}
             >
               {itemPage}
-            </a>
+            </Link>
           ))}
         </div>
       ) : null}
