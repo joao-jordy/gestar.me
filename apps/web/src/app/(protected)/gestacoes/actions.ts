@@ -4,8 +4,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
 import { db } from "@/lib/db";
-import { bebês, gestacoes, registrosParto } from "@/lib/db/schema";
+import {
+  avaliacoesGestacao,
+  avaliacaoAntecedentes,
+  bebês,
+  gestacoes,
+  registrosParto,
+} from "@/lib/db/schema";
 import { bebeSchema, gestacaoSchema, registroPartoSchema } from "@/lib/validations/gestacao";
+import { assessmentSchema } from "@/lib/validation/assessment";
+import { recordAudit } from "@/lib/audit";
 
 async function requireUser() {
   const session = await getSession();
@@ -18,26 +26,27 @@ function dateValue(value: string | undefined) {
 }
 
 export async function createGestacao(gestanteId: number, formData: FormData) {
-  await requireUser();
+  const session = await requireUser();
   const input = gestacaoSchema.parse({
     lastMenstrualPeriod: String(formData.get("lastMenstrualPeriod") ?? ""),
     probableDeliveryDate: String(formData.get("probableDeliveryDate") ?? ""),
     ultrasoundDeliveryDate: String(formData.get("ultrasoundDeliveryDate") ?? ""),
     observation: String(formData.get("observation") ?? ""),
   });
-  await db.insert(gestacoes).values({
+  const [created] = await db.insert(gestacoes).values({
     gestanteId,
     lastMenstrualPeriod: dateValue(input.lastMenstrualPeriod),
     probableDeliveryDate: dateValue(input.probableDeliveryDate),
     ultrasoundDeliveryDate: dateValue(input.ultrasoundDeliveryDate),
     observation: input.observation || null,
-  });
+  }).returning({ id: gestacoes.id });
+  await recordAudit(session, "CREATE", "GESTACAO", created.id);
   revalidatePath(`/gestantes/${gestanteId}`);
   redirect(`/gestantes/${gestanteId}`);
 }
 
 export async function createBebe(gestacaoId: number, formData: FormData) {
-  await requireUser();
+  const session = await requireUser();
   const numberValue = (name: string) => {
     const value = String(formData.get(name) ?? "").trim();
     return value || undefined;
@@ -54,7 +63,7 @@ export async function createBebe(gestacaoId: number, formData: FormData) {
     cordClampingMinutes: numberValue("cordClampingMinutes"),
     observation: String(formData.get("observation") ?? ""),
   });
-  await db.insert(bebês).values({
+  const [created] = await db.insert(bebês).values({
     gestacaoId,
     name: input.name || null,
     gestationalAgeWeeks: input.gestationalAgeWeeks,
@@ -66,13 +75,14 @@ export async function createBebe(gestacaoId: number, formData: FormData) {
     capurroWeeks: input.capurroWeeks,
     cordClampingMinutes: input.cordClampingMinutes,
     observation: input.observation || null,
-  });
+  }).returning({ id: bebês.id });
+  await recordAudit(session, "CREATE", "BEBE", created.id);
   revalidatePath(`/gestacoes/${gestacaoId}`);
   redirect(`/gestacoes/${gestacaoId}`);
 }
 
 export async function createRegistroParto(gestacaoId: number, formData: FormData) {
-  await requireUser();
+  const session = await requireUser();
   const numberValue = (name: string) => {
     const value = String(formData.get(name) ?? "").trim();
     return value || undefined;
@@ -91,7 +101,7 @@ export async function createRegistroParto(gestacaoId: number, formData: FormData
     pediatricianName: String(formData.get("pediatricianName") ?? ""),
     observation: String(formData.get("observation") ?? ""),
   });
-  await db.insert(registrosParto).values({
+  const [created] = await db.insert(registrosParto).values({
     gestacaoId,
     bebeId: input.bebeId,
     birthDate: dateValue(input.birthDate),
@@ -105,7 +115,34 @@ export async function createRegistroParto(gestacaoId: number, formData: FormData
     obstetricianName: input.obstetricianName || null,
     pediatricianName: input.pediatricianName || null,
     observation: input.observation || null,
+  }).returning({ id: registrosParto.id });
+  await recordAudit(session, "CREATE", "REGISTRO_PARTO", created.id);
+  revalidatePath(`/gestacoes/${gestacaoId}`);
+  redirect(`/gestacoes/${gestacaoId}`);
+}
+
+export async function createAssessment(gestacaoId: number, formData: FormData) {
+  const session = await requireUser();
+  const input = assessmentSchema.parse({
+    assessmentDate: String(formData.get("assessmentDate") ?? ""),
+    notes: String(formData.get("notes") ?? ""),
+    antecedentId: String(formData.get("antecedentId") ?? ""),
+    kinshipDegreeId: String(formData.get("kinshipDegreeId") ?? ""),
   });
+
+  const [assessment] = await db.insert(avaliacoesGestacao).values({
+    gestacaoId,
+    assessmentDate: new Date(`${input.assessmentDate}T12:00:00.000Z`),
+    notes: input.notes || null,
+  }).returning({ id: avaliacoesGestacao.id });
+
+  await db.insert(avaliacaoAntecedentes).values({
+    assessmentId: assessment.id,
+    antecedentId: input.antecedentId,
+    kinshipDegreeId: input.kinshipDegreeId,
+  });
+
+  await recordAudit(session, "CREATE", "AVALIACAO_GESTACAO", assessment.id);
   revalidatePath(`/gestacoes/${gestacaoId}`);
   redirect(`/gestacoes/${gestacaoId}`);
 }

@@ -1,4 +1,4 @@
-import { index, integer, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, serial, text, timestamp, varchar, bigint } from "drizzle-orm/pg-core";
 
 export const users = pgTable("usuarios", {
   id: serial("id").primaryKey(),
@@ -113,5 +113,46 @@ export const registrosParto = pgTable(
   (table) => [
     index("registros_gestacao_idx").on(table.gestacaoId),
     index("registros_bebe_idx").on(table.bebeId),
+  ],
+);
+
+export const grausParentesco = pgTable("graus_parentesco", {
+  id: serial("id").primaryKey(),
+  name: varchar("nome", { length: 80 }).notNull().unique(),
+  description: text("descricao"),
+});
+
+export const antecedentesSaude = pgTable("antecedentes_saude", {
+  id: serial("id").primaryKey(),
+  name: varchar("nome", { length: 120 }).notNull().unique(),
+  description: text("descricao"),
+});
+
+export const avaliacaoAntecedentes = pgTable(
+  "avaliacao_antecedentes",
+  {
+    id: serial("id").primaryKey(),
+    assessmentId: integer("avaliacao_id").notNull(),
+    antecedentId: integer("antecedente_id").notNull(),
+    kinshipDegreeId: integer("grau_parentesco_id").notNull(),
+  },
+  (table) => [
+    index("avaliacao_antecedentes_assessment_idx").on(table.assessmentId),
+  ],
+);
+
+export const auditEvents = pgTable(
+  "audit_events",
+  {
+    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    actorId: integer("actor_id"),
+    actorEmail: varchar("actor_email", { length: 254 }),
+    action: varchar("action", { length: 80 }).notNull(),
+    entityType: varchar("entity_type", { length: 80 }).notNull(),
+    entityId: varchar("entity_id", { length: 80 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("audit_events_entity_idx").on(table.entityType, table.entityId),
   ],
 );
