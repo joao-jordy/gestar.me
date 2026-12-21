@@ -412,9 +412,8 @@ Clonar o repositório não produz uma aplicação que sobe. O que está versiona
 | [`jhipster-jdl.jh`](jhipster-jdl.jh)                         | Entidades, campos, validações e relacionamentos                                                               |
 | [`custom/`](custom)                                          | Overlay copiado sobre o código gerado: navegação, home, i18n, ficha da gestante, logotipo e CSV de referência |
 | [`setup-default-data.sh`](setup-default-data.sh)             | Troca, nos changelogs, a carga fake pela carga real e inclui o contexto `prod`                                |
-| [`update-project.sh`](update-project.sh)                     | Regenera e reaplica o overlay. Destrutivo                                                                     |
-| [`deploy-project.sh`](deploy-project.sh)                     | Empacota com perfil `prod` e envia o JAR ao Heroku                                                            |
-| [`configure-deploy.sh`](configure-deploy.sh)                 | Atalho para `jhipster heroku`                                                                                 |
+| [`update-project.sh`](update-project.sh)                     | Gera em diretório isolado, com Node/JHipster pinados, sem commits, reset ou push                              |
+| [`deploy-project.sh`](deploy-project.sh)                     | Executa verificação Maven com perfil `prod`; o destino de deploy é externo                                    |
 | [`docs/`](docs)                                              | Caso de uso                                                                                                   |
 | [`funcionalidades-do-menu.txt`](funcionalidades-do-menu.txt) | Desenho do menu, não a implementação                                                                          |
 
@@ -596,21 +595,11 @@ A aplicação escuta a porta 8080. O H2 em memória não sobrevive a uma reinici
 
 Perfil de produção, ainda local, exige PostgreSQL e as variáveis que o JHipster documenta para o datasource. O atalho do repositório é:
 
-```bash
-./mvnw package -Pprod -DskipTests
-```
-
 [`deploy-project.sh`](deploy-project.sh) executa Maven com o perfil `prod` e não pula testes ou verificações. Produção ainda requer configuração externa de banco, segredo JWT e credenciais.
 
 ### Deploy
 
-[`deploy-project.sh`](deploy-project.sh) empacota com `-Pprod -DskipTests` e publica o JAR:
-
-```bash
-heroku deploy:jar target/*.jar --app gestarme
-```
-
-[`configure-deploy.sh`](configure-deploy.sh) apenas chama `jhipster heroku`, o assistente do gerador para criar ou ligar a aplicação. O nome usado no script de deploy é `gestarme`. Banco de produção previsto pelo gerador: PostgreSQL, não o H2.
+[`deploy-project.sh`](deploy-project.sh) executa `./mvnw --batch-mode --activate-profiles prod verify` e valida o artefato sem publicar em um provedor específico. O deploy é uma etapa separada, que deve usar um OCI artifact digestado e credenciais externas.
 
 Antes de apontar esse deploy para dado de paciente: troque senhas padrão, troque o segredo JWT, confirme que os CSV de catálogo são os desejados em produção e restrinja quem recebe `ROLE_ADMIN`.
 
@@ -644,8 +633,7 @@ Antes de apontar esse deploy para dado de paciente: troque senhas padrão, troqu
 ├── funcionalidades-do-menu.txt  # menu desejado
 ├── update-project.sh            # regenera, copia custom/, recarrega CSV
 ├── setup-default-data.sh        # aponta o Liquibase para os CSV reais
-├── configure-deploy.sh          # jhipster heroku
-├── deploy-project.sh            # mvnw -Pprod e Heroku
+├── deploy-project.sh            # mvnw --activate-profiles prod verify
 ├── docs/
 │   ├── use-case-gestarme.svg
 │   └── use-case-gestarme.txt
