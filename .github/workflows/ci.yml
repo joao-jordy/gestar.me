@@ -72,4 +72,4 @@ jobs:
         env:
           DATABASE_URL: postgresql://gestarme:gestarme@127.0.0.1:5432/gestarme
           SESSION_SECRET: ci-only-session-secret-not-for-production
-        run: npm run lint && npm run build
+        run: npm run test && npm run lint && npm run build

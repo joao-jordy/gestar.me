@@ -11,12 +11,10 @@ export type SessionUser = {
 const COOKIE_NAME = "gestarme_session";
 
 function secret() {
-  const value =
-    process.env.SESSION_SECRET ??
-    (process.env.NODE_ENV === "development"
-      ? "local-development-secret-change-before-production"
-      : "");
-  if (!value) throw new Error("SESSION_SECRET is required");
+  const value = process.env.SESSION_SECRET;
+  if (!value || value.length < 32) {
+    throw new Error("SESSION_SECRET must contain at least 32 characters");
+  }
   return new TextEncoder().encode(value);
 }
 
